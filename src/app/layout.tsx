@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const displayFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-display",
+});
+
+const bodyFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   title: "Rein — Wireless Gamepad & PC Screen Mirror | AOSSIE",
@@ -16,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="bg-purple-50 text-zinc-900 antialiased selection:bg-violet-200 selection:text-zinc-950">
+    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
+      <body className="bg-purple-50 font-sans text-zinc-900 antialiased selection:bg-violet-200 selection:text-zinc-950">
         {children}
       </body>
     </html>
