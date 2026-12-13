@@ -16,7 +16,36 @@ export interface LatestReleaseInfo {
 
 export const REPO_URL = "https://github.com/AOSSIE-Org/Rein";
 export const RELEASES_PAGE_URL = "https://github.com/AOSSIE-Org/Rein/releases/latest";
+export const DISCORD_URL = "https://discord.gg/hjUhu33uAn";
+export const AOSSIE_URL = "https://aossie.org";
 const LATEST_RELEASE_API = "https://api.github.com/repos/AOSSIE-Org/Rein/releases/latest";
+const REPO_API = "https://api.github.com/repos/AOSSIE-Org/Rein";
+
+export interface RepoStats {
+  stars: number;
+  forks: number;
+}
+
+export async function fetchRepoStats(signal?: AbortSignal): Promise<RepoStats> {
+  const res = await fetch(REPO_API, {
+    headers: { Accept: "application/vnd.github+json" },
+    signal,
+  });
+
+  if (!res.ok) {
+    throw new Error(`GitHub API returned ${res.status}`);
+  }
+
+  const data = (await res.json()) as {
+    stargazers_count?: number;
+    forks_count?: number;
+  };
+
+  return {
+    stars: data.stargazers_count ?? 0,
+    forks: data.forks_count ?? 0,
+  };
+}
 
 export function detectHostOS(): HostOS {
   if (typeof navigator === "undefined") return "unknown";
