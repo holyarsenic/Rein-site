@@ -130,7 +130,7 @@ function StoreCard({
  * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
  * Leave empty to show the "coming soon" placeholder.
  */
-const DEMO_VIDEO_SRC = "";
+const DEMO_VIDEO_SRC = "./demo.mp4";
 const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
 
 const SHOWCASE_FEATURES = [
