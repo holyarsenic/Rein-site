@@ -149,7 +149,7 @@ export default function DocsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Sidebar Navigation */}
           <aside className="lg:col-span-4">
-            <div className="docs-sidebar sticky top-24 space-y-4 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
+            <div className="sticky top-24 space-y-4">
               <div className="chamfer-box rein-frame p-0.5">
                 <div className="chamfer-box-inner rein-surface p-5">
                   <div className="rein-divider mb-3 flex items-center gap-2 border-b-2 pb-2.5">

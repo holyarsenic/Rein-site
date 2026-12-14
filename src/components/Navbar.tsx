@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Download, Gamepad2, Github, Layers, Play, Sparkles, Star, Wrench } from "lucide-react";
+import { BookOpen, Download, Gamepad2, Github, Layers, Play, Star, Wrench } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -15,7 +15,6 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: "Features", href: "/#features", icon: Gamepad2 },
   { label: "Demo", href: "/#demo", icon: Play },
-  { label: "More", href: "/#more-features", icon: Sparkles },
   { label: "Stack", href: "/#stack", icon: Layers },
   { label: "Setup", href: "/#install", icon: Wrench },
   { label: "Docs", href: "/docs", icon: BookOpen },
@@ -36,7 +35,7 @@ export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarPr
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-4 sm:px-6"
+      className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-4 drop-shadow-xl sm:px-6"
     >
       <div
         className={`chamfer-box p-0.5 shadow-lg transition-colors duration-200 ${

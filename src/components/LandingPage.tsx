@@ -245,11 +245,54 @@ const FAQS = [
   },
 ];
 
+const HERO_PREVIEWS = [
+  {
+    id: "overview",
+    tab: "OVERVIEW",
+    image: "./marketing/rein-anime-hero.jpg",
+    alt: "Gamer using Rein on a smartphone paired wirelessly to a laptop via QR code",
+    summary:
+      "Rein turns your phone or tablet into a wireless PC controller and screen mirror over your home Wi-Fi.",
+    rows: [
+      { label: "WHAT IT IS", value: "PC HOST → WI-FI → BROWSER" },
+      { label: "PHONE APP", value: "NONE (CHROME OR SAFARI)" },
+      { label: "LATENCY", value: "DIRECT LAN (NO CLOUD)" },
+    ],
+  },
+  {
+    id: "host",
+    tab: "1. HOST",
+    image: "./marketing/rein-anime-host.jpg",
+    alt: "Anime gamer launching Rein host app with QR code on laptop",
+    summary:
+      "Step 1: Open Rein on your Windows or Linux PC. Your desktop generates a private QR code and link.",
+    rows: [
+      { label: "STEP 01", value: "INSTALL & LAUNCH ON PC" },
+      { label: "PLATFORMS", value: "WINDOWS 10/11 & LINUX" },
+      { label: "SETTINGS UI", value: "LOCALHOST:3000/SETTINGS" },
+    ],
+  },
+  {
+    id: "pair",
+    tab: "2. PAIR",
+    image: "./marketing/rein-anime-pair.jpg",
+    alt: "Anime gamer scanning the laptop QR code with a smartphone browser",
+    summary:
+      "Step 2: Scan the QR code with your phone camera to control your PC or play games in the browser.",
+    rows: [
+      { label: "STEP 02", value: "SCAN QR IN PHONE BROWSER" },
+      { label: "SECURITY", value: "TOKEN-LOCKED ACCESS" },
+      { label: "DEVICES", value: "PHONE, TABLET OR LAPTOP" },
+    ],
+  },
+] as const;
+
 export default function LandingPage() {
   const [hostOS, setHostOS] = useState<HostOS>("unknown");
   const [release, setRelease] = useState<LatestReleaseInfo | null>(null);
   const [repoStats, setRepoStats] = useState<RepoStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [heroMode, setHeroMode] = useState(0);
   const [activeFeature, setActiveFeature] = useState(0);
   const [setupTab, setSetupTab] = useState<"windows" | "linux">("windows");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -290,6 +333,7 @@ export default function LandingPage() {
         RELEASES_PAGE_URL;
 
   const currentShowcase = SHOWCASE_FEATURES[activeFeature];
+  const currentHeroPreview = HERO_PREVIEWS[heroMode];
 
   return (
     <div className="gaming-grid-bg rein-text relative flex min-h-screen flex-col overflow-x-clip">
@@ -342,7 +386,7 @@ export default function LandingPage() {
                       WIRELESS PC HOST
                     </span>
                     {release?.version && (
-                      <span className="rein-surface-alt rein-divider rein-pink-text inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-xs font-bold">
+                      <span className="rein-tertiary-bg inline-flex items-center gap-1 px-2 py-0.5 font-mono text-xs font-bold">
                         <Gamepad2 className="h-3 w-3" />
                         {release.version}
                       </span>
@@ -394,8 +438,9 @@ export default function LandingPage() {
                 </h1>
 
                 <p className="rein-muted mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-                  Play PC games, control your desktop, and stream low-latency video and audio over
-                  local Wi-Fi. Scan the QR code and play directly in any mobile browser.
+                  Turn your phone, tablet, or second laptop into a wireless PC controller,
+                  trackpad, keyboard, and 120 FPS screen mirror over local Wi-Fi — right in Chrome
+                  or Safari, with zero phone app to install.
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5 font-mono text-xs sm:grid-cols-4">
@@ -408,7 +453,7 @@ export default function LandingPage() {
                     <p className="rein-muted">H.264 Stream</p>
                   </div>
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
-                    <p className="rein-accent-text font-bold">MULTI-CLIENT</p>
+                    <p className="rein-tertiary-text font-bold">MULTI-CLIENT</p>
                     <p className="rein-muted">Same Desktop</p>
                   </div>
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
@@ -442,7 +487,7 @@ export default function LandingPage() {
             </div>
           </motion.div>
 
-          {/* Right QUICK SPECS + Gamepad Preview Box */}
+          {/* Right Interactive Connection Walkthrough Box */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -451,43 +496,70 @@ export default function LandingPage() {
           >
             <div className="chamfer-box-inner rein-surface-alt flex h-full flex-col justify-between p-5 sm:p-6">
               <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="rein-pink-text font-mono text-xs font-bold uppercase">
-                    QUICK SPECS
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="rein-pink-text inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase">
+                    <Wifi className="h-3.5 w-3.5" />
+                    HOW IT CONNECTS
                   </span>
-                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
-                    READY
-                  </span>
+
+                  <div className="rein-surface rein-divider inline-flex border p-0.5 font-mono text-xs font-bold">
+                    {HERO_PREVIEWS.map((mode, idx) => {
+                      const isActive = idx === heroMode;
+                      return (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setHeroMode(idx)}
+                          className={`cursor-pointer px-2.5 py-0.5 transition ${
+                            isActive ? "rein-accent-bg" : "rein-muted hover:opacity-100"
+                          }`}
+                        >
+                          {mode.tab}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <TiltFrame>
-                  <div className="rein-divider overflow-hidden border bg-zinc-950">
-                    <img
-                      src="./marketing/3.png"
-                      alt="Rein virtual Xbox gamepad playing a PC game on a smartphone"
-                      className="h-auto w-full object-cover"
-                    />
+                  <div className="rein-divider overflow-hidden border bg-zinc-950 shadow-lg">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={currentHeroPreview.id}
+                        src={currentHeroPreview.image}
+                        alt={currentHeroPreview.alt}
+                        initial={{ opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
+                        className="aspect-video h-auto w-full object-cover"
+                      />
+                    </AnimatePresence>
                   </div>
                 </TiltFrame>
+
+                <p className="rein-text mt-3 text-xs leading-relaxed font-medium">
+                  {currentHeroPreview.summary}
+                </p>
               </div>
 
-              <div className="rein-divider mt-4 divide-y font-mono text-xs">
-                <div className="flex justify-between py-2">
-                  <span className="rein-pink-text font-bold">STREAM</span>
-                  <span className="rein-text font-semibold">H.264 VIDEO + OPUS AUDIO</span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="rein-accent-text font-bold">INPUT</span>
-                  <span className="rein-text font-semibold">GAMEPAD / TOUCH / KEY</span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="rein-pink-text font-bold">CLIENT</span>
-                  <span className="rein-text font-semibold">ANY MOBILE BROWSER</span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="rein-accent-text font-bold">NETWORK</span>
-                  <span className="rein-text font-semibold">100% LOCAL WI-FI</span>
-                </div>
+              <div className="rein-divider mt-3 divide-y font-mono text-xs">
+                {currentHeroPreview.rows.map((row, idx) => (
+                  <div key={row.label} className="flex justify-between gap-2 py-2">
+                    <span
+                      className={`shrink-0 font-bold ${
+                        idx === 0
+                          ? "rein-pink-text"
+                          : idx === 1
+                            ? "rein-accent-text"
+                            : "rein-tertiary-text"
+                      }`}
+                    >
+                      {row.label}
+                    </span>
+                    <span className="rein-text truncate font-semibold">{row.value}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -700,10 +772,10 @@ export default function LandingPage() {
           >
             <SpotlightCard className="chamfer-box-inner rein-surface group h-full p-6">
               <div className="mb-3 flex items-center justify-between">
-                <div className="rein-surface-alt rein-divider rein-accent-text inline-flex border p-2.5 transition-transform duration-300 group-hover:scale-110">
+                <div className="rein-surface-alt rein-divider rein-tertiary-text inline-flex border p-2.5 transition-transform duration-300 group-hover:scale-110">
                   <Lock className="h-5 w-5" />
                 </div>
-                <span className="font-display rein-pink-text text-2xl font-bold">
+                <span className="font-display rein-tertiary-text text-2xl font-bold">
                   <CountUp target={0} suffix=" APPS" />
                 </span>
               </div>
@@ -905,7 +977,7 @@ export default function LandingPage() {
                       key={mode.title}
                       type="button"
                       onClick={() => setActiveFeature(mode.featureIndex)}
-                      className={`rein-surface-alt group flex cursor-pointer flex-col overflow-hidden border text-left transition hover:-translate-y-0.5 ${
+                      className={`rein-surface-alt group flex cursor-pointer flex-col overflow-hidden border text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg ${
                         isModeActive ? "border-2" : "rein-divider"
                       }`}
                       style={isModeActive ? { borderColor: "var(--rein-accent)" } : undefined}
@@ -1023,7 +1095,7 @@ export default function LandingPage() {
             </div>
 
             <div className="space-y-4 p-6 sm:p-8">
-              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4">
+              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4 shadow-sm">
                 <span className="rein-accent-bg flex h-8 w-8 shrink-0 items-center justify-center font-mono text-sm font-bold">
                   01
                 </span>
@@ -1054,12 +1126,15 @@ export default function LandingPage() {
                             gstreamer.freedesktop.org
                           </a>
                           , choose the <strong className="rein-text">Complete</strong> install type,
-                          and add{" "}
-                          <code className="rein-surface rein-accent-text px-1">
-                            C:\gstreamer\1.0\msvc_x86_64\bin
-                          </code>{" "}
-                          to your PATH. Then verify:
+                          and add the GStreamer{" "}
+                          <code className="rein-surface rein-accent-text px-1">bin</code> folder to
+                          your PATH:
                         </p>
+                        <CopyCodeBlock
+                          label="GStreamer PATH (Windows)"
+                          command="C:\gstreamer\1.0\msvc_x86_64\bin"
+                          showPrompt={false}
+                        />
                         <CopyCodeBlock label="Verify" command="gst-launch-1.0 --version" />
                       </motion.div>
                     ) : (
@@ -1088,7 +1163,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4">
+              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4 shadow-sm">
                 <span className="rein-accent-bg flex h-8 w-8 shrink-0 items-center justify-center font-mono text-sm font-bold">
                   02
                 </span>
@@ -1097,8 +1172,16 @@ export default function LandingPage() {
                   <p className="rein-muted mt-1 mb-3 text-xs">
                     {setupTab === "windows"
                       ? "Run the .exe installer and allow Rein through Windows Firewall on private networks. For the virtual gamepad, also install the ViGEmBus driver."
-                      : "Make the .AppImage executable (chmod +x) and run it. Give your user access to /dev/uinput for mouse, keyboard, and gamepad input."}
+                      : "Make the .AppImage executable and run it. Give your user access to /dev/uinput for mouse, keyboard, and gamepad input."}
                   </p>
+                  {setupTab === "linux" && (
+                    <div className="mb-3">
+                      <CopyCodeBlock
+                        label="Run AppImage"
+                        command="chmod +x Rein-*.AppImage && ./Rein-*.AppImage"
+                      />
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2.5">
                     <a
                       href={tabDownloadHref}
@@ -1122,7 +1205,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4">
+              <div className="rein-surface-alt rein-divider flex gap-4 border-2 p-4 shadow-sm">
                 <span className="rein-accent-bg flex h-8 w-8 shrink-0 items-center justify-center font-mono text-sm font-bold">
                   03
                 </span>
@@ -1131,15 +1214,16 @@ export default function LandingPage() {
                     Scan the QR Code &amp; Connect
                     <QrCode className="rein-pink-text h-4 w-4" />
                   </h3>
-                  <p className="rein-muted mt-1 text-xs">
+                  <p className="rein-muted mt-1 mb-3 text-xs">
                     Make sure 3000/TCP and 4000–4050/UDP are open on the host. Open Rein&apos;s
-                    Settings page on the PC (
-                    <code className="rein-surface rein-accent-text px-1">
-                      localhost:3000/settings
-                    </code>
-                    ), scan the QR code from a device on the same network, then switch to Trackpad
-                    or Gamepad.
+                    Settings page on the PC, scan the QR code from a device on the same network,
+                    then switch to Trackpad or Gamepad.
                   </p>
+                  <CopyCodeBlock
+                    label="Host Settings URL"
+                    command="http://localhost:3000/settings"
+                    showPrompt={false}
+                  />
                 </div>
               </div>
             </div>
@@ -1172,7 +1256,7 @@ export default function LandingPage() {
                 return (
                   <div
                     key={item.question}
-                    className={`border-2 transition-colors ${
+                    className={`border-2 shadow-sm transition-colors ${
                       isOpen ? "rein-surface-alt" : "rein-surface rein-divider"
                     }`}
                     style={isOpen ? { borderColor: "var(--rein-pink)" } : undefined}
@@ -1260,7 +1344,7 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noreferrer"
                 whileHover={{ x: 4 }}
-                className="rein-pink-bg flex items-center justify-between px-4 py-3 uppercase transition"
+                className="rein-pink-bg flex items-center justify-between px-4 py-3 uppercase shadow-sm transition hover:shadow-md"
               >
                 <span className="inline-flex items-center gap-2">
                   <Github className="h-4 w-4" />
@@ -1274,7 +1358,7 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noreferrer"
                 whileHover={{ x: 4 }}
-                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase transition"
+                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase shadow-sm transition hover:shadow-md"
               >
                 <span className="inline-flex items-center gap-2">
                   <MessageCircle className="rein-accent-text h-4 w-4" />
@@ -1288,7 +1372,7 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noreferrer"
                 whileHover={{ x: 4 }}
-                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase transition"
+                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase shadow-sm transition hover:shadow-md"
               >
                 <span className="inline-flex items-center gap-2">
                   <Monitor className="rein-accent-text h-4 w-4" />
@@ -1302,7 +1386,7 @@ export default function LandingPage() {
                 target="_blank"
                 rel="noreferrer"
                 whileHover={{ x: 4 }}
-                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase transition"
+                className="rein-surface rein-divider rein-text flex items-center justify-between border-2 px-4 py-3 uppercase shadow-sm transition hover:shadow-md"
               >
                 <span>EXPLORE AOSSIE.ORG</span>
                 <ExternalLink className="h-3.5 w-3.5" />

@@ -4,7 +4,7 @@ import { AOSSIE_URL, DISCORD_URL, REPO_URL } from "@/lib/releases";
 
 export default function Footer() {
   return (
-    <footer className="mx-auto mb-10 w-full max-w-6xl px-4 sm:px-6">
+    <footer className="mx-auto mb-10 w-full max-w-6xl px-4 drop-shadow-lg sm:px-6">
       <div className="chamfer-box rein-frame p-0.5">
         <div className="chamfer-box-inner rein-surface p-8">
           <div className="grid gap-10 md:grid-cols-4">
