@@ -1,13 +1,11 @@
 "use client";
 
 import {
-  Activity,
   BookOpen,
-  ClipboardCopy,
+  Clock,
   ChevronDown,
   Download,
   ExternalLink,
-  FolderOpen,
   Gamepad2,
   GitFork,
   Github,
@@ -18,13 +16,11 @@ import {
   MessageCircle,
   Monitor,
   MousePointer2,
-  Palette,
   Play,
   QrCode,
-  SlidersHorizontal,
   Star,
+  Store,
   Terminal,
-  Volume2,
   Wifi,
   Wrench,
   Zap,
@@ -44,15 +40,89 @@ import {
   AOSSIE_URL,
   detectHostOS,
   DISCORD_URL,
+  FLATHUB_URL,
+  FLATPAK_COMMAND,
   fetchLatestRelease,
   fetchRepoStats,
   formatBytes,
+  MICROSOFT_STORE_URL,
   RELEASES_PAGE_URL,
   REPO_URL,
   type HostOS,
   type LatestReleaseInfo,
   type RepoStats,
+  WINGET_COMMAND,
 } from "@/lib/releases";
+
+function StoreCard({
+  store,
+  platform,
+  href,
+  command,
+  commandLabel,
+  recommended,
+}: {
+  store: string;
+  platform: string;
+  href: string | null;
+  command: string | null;
+  commandLabel: string;
+  recommended: boolean;
+}) {
+  const live = Boolean(href);
+  return (
+    <div className={`chamfer-box p-0.5 ${recommended ? "rein-frame-accent" : "rein-frame"}`}>
+      <div className="chamfer-box-inner rein-surface-alt flex h-full flex-col gap-4 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span className="font-display rein-text inline-flex items-center gap-2 text-lg font-bold uppercase">
+              <Store className="rein-pink-text h-5 w-5" />
+              {store}
+            </span>
+            <p className="rein-muted mt-1 text-xs">
+              {platform} • installs and updates automatically
+            </p>
+          </div>
+          <span
+            className={`rein-divider border px-2 py-0.5 font-mono text-xs font-bold ${
+              live ? "rein-accent-bg" : "rein-inset"
+            }`}
+          >
+            {live ? "AVAILABLE" : "COMING SOON"}
+          </span>
+        </div>
+
+        {live && command ? (
+          <CopyCodeBlock label={commandLabel} command={command} />
+        ) : (
+          <p className="rein-muted text-xs leading-relaxed">
+            Rein is on its way to {store}. Until then, use the direct download below.
+          </p>
+        )}
+
+        {live ? (
+          <a
+            href={href ?? undefined}
+            target="_blank"
+            rel="noreferrer"
+            className="chamfer-btn rein-pink-bg mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 font-mono text-xs font-bold uppercase"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            GET IT ON {store}
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            className="chamfer-btn rein-inset rein-divider mt-auto inline-flex cursor-not-allowed items-center justify-center gap-2 border px-4 py-2.5 font-mono text-xs font-bold uppercase"
+          >
+            <Clock className="rein-accent-text h-3.5 w-3.5" />
+            {store.toUpperCase()} • COMING SOON
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Demo video for the "See Rein in Action" section.
@@ -95,9 +165,9 @@ const SHOWCASE_FEATURES = [
     number: "03",
     icon: Keyboard,
     title: "Keyboard, Clipboard & Files",
-    subtitle: "Glide typing, sticky modifiers & 512 MB file share",
+    subtitle: "Mobile keyboard, sticky modifiers & 512 MB file share",
     description:
-      "Type with your phone's glide keyboard or a physical keyboard, use F1–F12 and sticky Ctrl/Alt/Shift keys, sync clipboard text, and upload/download files.",
+      "Type with your phone's own keyboard (glide typing and IME work too) or a physical keyboard, use F1–F12 and sticky Ctrl/Alt/Shift keys, sync clipboard text, and upload/download files.",
     highlights: ["F1–F12 & Sticky Keys", "Host/Client Clipboard", "512 MB File Sharing"],
     image: "./marketing/1.png",
     diagram: "./readme/keyboard-mouse.png",
@@ -142,43 +212,6 @@ const INPUT_MODES = [
     caption: "Dual analog sticks, D-pad & triggers",
     image: "./readme/gamepad.png",
     featureIndex: 0,
-  },
-];
-
-const MORE_FEATURES = [
-  {
-    icon: ClipboardCopy,
-    title: "Clipboard Sync",
-    detail: "Copy host clipboard text to your device, or paste text from your device into the host.",
-  },
-  {
-    icon: FolderOpen,
-    title: "File Sharing",
-    detail:
-      "Browse the host's shared folder, upload with drag-and-drop (up to 512 MB per file), and download files.",
-  },
-  {
-    icon: Volume2,
-    title: "Desktop Audio",
-    detail:
-      "Stream host audio alongside video with Opus. Playback starts muted because of browser autoplay rules.",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Stream Settings",
-    detail:
-      "Choose Performance, Balanced, or Quality, and 24, 30, 60, 120 FPS or unlimited from the host settings.",
-  },
-  {
-    icon: Palette,
-    title: "Themes & Keep Awake",
-    detail: "Eight light and dark themes, plus Keep Awake so your phone screen stays on.",
-  },
-  {
-    icon: Activity,
-    title: "Debug Page",
-    detail:
-      "The /debug page shows connection status, latency and throughput charts, and server/client logs.",
   },
 ];
 
@@ -590,6 +623,42 @@ export default function LandingPage() {
               </a>
             </div>
 
+            {/* App stores (recommended: automatic updates) */}
+            <p className="rein-pink-text mb-3 font-mono text-xs font-bold tracking-wider uppercase">
+              App stores • recommended
+            </p>
+            <div className={`mb-8 flex flex-col gap-5 sm:grid sm:grid-cols-2`}>
+              {(hostOS === "linux"
+                ? (["flathub", "msstore"] as const)
+                : (["msstore", "flathub"] as const)
+              ).map((id, index) =>
+                id === "msstore" ? (
+                  <StoreCard
+                    key={id}
+                    store="Microsoft Store"
+                    platform="Windows 10 / 11"
+                    href={MICROSOFT_STORE_URL}
+                    command={WINGET_COMMAND}
+                    commandLabel="Or install with winget"
+                    recommended={index === 0}
+                  />
+                ) : (
+                  <StoreCard
+                    key={id}
+                    store="Flathub"
+                    platform="Linux (Flatpak)"
+                    href={FLATHUB_URL}
+                    command={FLATPAK_COMMAND}
+                    commandLabel="Or install with flatpak"
+                    recommended={index === 0}
+                  />
+                ),
+              )}
+            </div>
+
+            <p className="rein-muted mb-3 font-mono text-xs font-bold tracking-wider uppercase">
+              Direct download • GitHub releases
+            </p>
             {loading ? (
               <div className="chamfer-box rein-frame p-0.5">
                 <div className="chamfer-box-inner rein-surface-alt rein-muted p-5 font-mono text-xs">
@@ -808,20 +877,36 @@ export default function LandingPage() {
             </div>
 
             <div className="rein-divider rein-surface-alt overflow-hidden border-2">
-              {/* Replace with <video controls src="./demo.mp4" /> or a YouTube iframe */}
-              <div className="rein-text flex aspect-video w-full flex-col items-center justify-center p-6 text-center">
-                <div className="chamfer-btn rein-pink-bg mb-3 flex h-14 w-14 items-center justify-center">
-                  <Play className="ml-0.5 h-6 w-6" />
+              {DEMO_VIDEO_SRC ? (
+                DEMO_IS_EMBED ? (
+                  <iframe
+                    src={DEMO_VIDEO_SRC}
+                    title="Rein demo video"
+                    className="aspect-video w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={DEMO_VIDEO_SRC}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full bg-black"
+                  />
+                )
+              ) : (
+                <div className="rein-text flex aspect-video w-full flex-col items-center justify-center p-6 text-center">
+                  <div className="chamfer-btn rein-pink-bg mb-3 flex h-14 w-14 items-center justify-center">
+                    <Play className="ml-0.5 h-6 w-6" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold uppercase">Demo Video Coming Soon</h3>
+                  <p className="rein-muted mt-1 max-w-md text-xs">
+                    A walkthrough of pairing, trackpad, gamepad, and screen mirroring will be
+                    available here shortly.
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-bold uppercase">Demo Video Slot</h3>
-                <p className="rein-muted mt-1 max-w-md text-xs">
-                  Add your gameplay &amp; QR pairing recording at{" "}
-                  <code className="rein-surface rein-accent-text px-1.5 py-0.5">
-                    public/demo.mp4
-                  </code>{" "}
-                  or embed a YouTube video here.
-                </p>
-              </div>
+              )}
             </div>
           </div>
         </section>

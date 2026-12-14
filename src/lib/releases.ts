@@ -13,6 +13,30 @@ export interface LatestReleaseInfo {
   linuxAppImage: ReleaseAsset | null;
 }
 
+/**
+ * Store listings. Fill these in once Rein is published; until then the
+ * download section shows the store cards as "Coming soon".
+ * - microsoftStoreId: the Store product ID (12 characters, e.g. "9NXXXXXXXXXX")
+ * - flathubAppId: the Flatpak app ID (reverse-DNS, e.g. "org.aossie.Rein")
+ */
+export const STORE_IDS = {
+  microsoftStoreId: "",
+  flathubAppId: "",
+};
+
+export const MICROSOFT_STORE_URL = STORE_IDS.microsoftStoreId
+  ? `https://apps.microsoft.com/detail/${STORE_IDS.microsoftStoreId}`
+  : null;
+export const FLATHUB_URL = STORE_IDS.flathubAppId
+  ? `https://flathub.org/apps/${STORE_IDS.flathubAppId}`
+  : null;
+export const WINGET_COMMAND = STORE_IDS.microsoftStoreId
+  ? `winget install ${STORE_IDS.microsoftStoreId} --source msstore`
+  : null;
+export const FLATPAK_COMMAND = STORE_IDS.flathubAppId
+  ? `flatpak install flathub ${STORE_IDS.flathubAppId}`
+  : null;
+
 export const REPO_URL = "https://github.com/AOSSIE-Org/Rein";
 export const RELEASES_PAGE_URL = "https://github.com/AOSSIE-Org/Rein/releases/latest";
 export const DISCORD_URL = "https://discord.gg/hjUhu33uAn";
@@ -91,3 +115,4 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<LatestRe
     linuxAppImage,
   };
 }
+
