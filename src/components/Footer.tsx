@@ -23,8 +23,8 @@ export default function Footer() {
                 </div>
               </div>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600">
-                Turn your phone, tablet, or laptop into a wireless gamepad, trackpad, keyboard, and
-                low-latency screen mirror over local Wi-Fi.
+                View and control your Windows or Linux PC from a phone, tablet, or laptop browser —
+                screen mirroring, trackpad, keyboard, and virtual gamepad over your local network.
               </p>
             </div>
 
@@ -46,6 +46,11 @@ export default function Footer() {
                 <li>
                   <Link href="/#demo" className="hover:text-violet-700">
                     &gt; DEMO VIDEO
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#more-features" className="hover:text-violet-700">
+                    &gt; MORE FEATURES
                   </Link>
                 </li>
                 <li>

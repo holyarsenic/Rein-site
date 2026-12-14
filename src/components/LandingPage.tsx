@@ -1,10 +1,13 @@
 "use client";
 
 import {
+  Activity,
   BookOpen,
+  ClipboardCopy,
   ChevronDown,
   Download,
   ExternalLink,
+  FolderOpen,
   Gamepad2,
   GitFork,
   Github,
@@ -15,12 +18,15 @@ import {
   MessageCircle,
   Monitor,
   MousePointer2,
-  Package,
+  Palette,
   Play,
   QrCode,
+  SlidersHorizontal,
   Star,
   Terminal,
+  Volume2,
   Wifi,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -48,15 +54,24 @@ import {
   type RepoStats,
 } from "@/lib/releases";
 
+/**
+ * Demo video for the "See Rein in Action" section.
+ * - A file in public/: "./demo.mp4"
+ * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
+ * Leave empty to show the "coming soon" placeholder.
+ */
+const DEMO_VIDEO_SRC = "";
+const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
+
 const SHOWCASE_FEATURES = [
   {
     id: "gamepad",
     number: "01",
     icon: Gamepad2,
     title: "Customisable Virtual Gamepad",
-    subtitle: "Xbox-style controller on any phone",
+    subtitle: "Xbox-style controls on your phone",
     description:
-      "Play PC games from your couch or bed with dual analog sticks, D-pad, triggers (LT/RT, LB/RB), and customisable button layouts.",
+      "Two analog sticks with stick clicks, D-pad, ABXY, LB/RB, LT/RT and Start/Select. Move and resize control groups to fit your device — your layout is saved in the browser.",
     image: "./marketing/3.png",
     alt: "Rein virtual Xbox-style gamepad running a PC game on mobile",
   },
@@ -65,9 +80,9 @@ const SHOWCASE_FEATURES = [
     number: "02",
     icon: Globe,
     title: "Runs Straight in Your Browser",
-    subtitle: "No Play Store or App Store download",
+    subtitle: "No separate client app to install",
     description:
-      "Just scan the QR code shown on your PC and Rein opens instantly in Chrome or Safari. Connect in seconds with token-protected local pairing.",
+      "Open Rein's Settings page on your PC and scan the QR code. Rein opens in your phone, tablet, or laptop browser, paired with an access token so only your devices can control the host.",
     image: "./marketing/4.png",
     alt: "Rein desktop settings and QR code for instant browser connection",
   },
@@ -76,9 +91,9 @@ const SHOWCASE_FEATURES = [
     number: "03",
     icon: MousePointer2,
     title: "Direct Touch & Trackpad Gestures",
-    subtitle: "Precision cursor control + screen mirror",
+    subtitle: "Precise pointer control + screen mirror",
     description:
-      "Switch between direct touch-to-screen mapping and full multi-finger trackpad gestures including two-finger scroll, right-click, drag, and zoom.",
+      "Tap the mirrored screen to click exactly there, or use trackpad mode: one/two/three-finger tap for left/right/middle click, two-finger scroll, pinch to zoom, and double-tap-drag. Sensitivity and scroll direction are adjustable.",
     image: "./marketing/2.png",
     alt: "Rein touchpad and direct touch screen mirroring on mobile",
   },
@@ -86,12 +101,49 @@ const SHOWCASE_FEATURES = [
     id: "keyboard",
     number: "04",
     icon: Keyboard,
-    title: "Virtual & Glide Keyboard",
-    subtitle: "Type from your phone at 6ms latency",
+    title: "Mobile & Physical Keyboard",
+    subtitle: "Type, shortcuts, and media keys",
     description:
-      "Use your favourite mobile keyboard with glide typing and modifier holds (Ctrl, Alt, Shift) — or keep using a physical keyboard plugged into your PC.",
+      "Type with your phone's on-screen keyboard (IME composition supported) or a physical keyboard from a desktop browser. The key dock adds sticky Ctrl/Alt/Shift/Meta modifiers, navigation keys, F1–F12, and media controls.",
     image: "./marketing/1.png",
     alt: "Rein mobile keyboard typing onto a desktop monitor",
+  },
+];
+
+const MORE_FEATURES = [
+  {
+    icon: ClipboardCopy,
+    title: "Clipboard Sync",
+    detail: "Copy host clipboard text to your device, or paste text from your device into the host.",
+  },
+  {
+    icon: FolderOpen,
+    title: "File Sharing",
+    detail:
+      "Browse the host's shared folder, upload with drag-and-drop (up to 512 MB per file), and download files.",
+  },
+  {
+    icon: Volume2,
+    title: "Desktop Audio",
+    detail:
+      "Stream host audio alongside video with Opus. Playback starts muted because of browser autoplay rules.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Stream Settings",
+    detail:
+      "Choose Performance, Balanced, or Quality, and 24, 30, 60, 120 FPS or unlimited from the host settings.",
+  },
+  {
+    icon: Palette,
+    title: "Themes & Keep Awake",
+    detail: "Eight light and dark themes, plus Keep Awake so your phone screen stays on.",
+  },
+  {
+    icon: Activity,
+    title: "Debug Page",
+    detail:
+      "The /debug page shows connection status, latency and throughput charts, and server/client logs.",
   },
 ];
 
@@ -99,22 +151,24 @@ const TECH_STACK = [
   {
     name: "GStreamer",
     role: "H.264 Video & Opus Audio",
-    detail: "Hardware-friendly low-latency desktop and game audio streaming.",
+    detail:
+      "Captures the host desktop (DXGI on Windows, X11 or PipeWire on Linux) and encodes video and audio.",
   },
   {
     name: "WebRTC",
-    role: "Peer-to-Peer LAN Transport",
-    detail: "Sub-frame local network delivery straight to mobile browsers.",
+    role: "Real-Time LAN Transport",
+    detail: "Delivers video, audio, and input channels to the browser over your local network.",
   },
   {
     name: "Electron + React",
-    role: "Cross-Platform Host & Client",
-    detail: "Runs natively on Windows and Linux with a responsive browser UI.",
+    role: "Desktop Host & Browser Client",
+    detail: "Electron host app for Windows and Linux; React (TanStack Start) client in any modern browser.",
   },
   {
-    name: "Native Drivers",
+    name: "Native Input",
     role: "ViGEmBus & uinput",
-    detail: "OS-level virtual Xbox gamepad, mouse, and keyboard events.",
+    detail:
+      "System-level mouse, keyboard, and virtual gamepad input — ViGEmBus on Windows, /dev/uinput on Linux.",
   },
 ];
 
@@ -122,27 +176,37 @@ const FAQS = [
   {
     question: "Do I need to install an app on my phone?",
     answer:
-      "No. Rein runs directly in Chrome, Safari, or any modern mobile browser. Just scan the QR code shown on your PC.",
+      "No. Rein's client runs in a modern browser on your phone, tablet, or another computer. Only the host PC needs Rein installed.",
+  },
+  {
+    question: "Which operating systems can run the Rein host?",
+    answer:
+      "Windows and Linux. macOS is not supported as a host. On Linux Wayland, screen capture needs a working PipeWire + XDG Desktop Portal setup.",
   },
   {
     question: "Why do I need GStreamer on my host PC?",
     answer:
-      "Rein uses GStreamer to capture your desktop and game audio with ultra-low latency before streaming it to your phone over WebRTC.",
+      "Rein uses a system-installed GStreamer 1.0 (with the good, bad, and ugly plugin sets) to capture and encode your desktop and audio before streaming it over WebRTC. gst-launch-1.0 must be on your PATH.",
   },
   {
     question: "Does Rein work with PC controller games?",
     answer:
-      "Yes. Rein includes an Xbox-style virtual gamepad with dual analog sticks, triggers, and D-pad powered by ViGEmBus on Windows and uinput on Linux.",
+      "Yes. On Windows, Rein emulates an Xbox 360 controller — install the ViGEmBus driver first, otherwise virtual gamepad input is disabled. On Linux, your user needs access to /dev/uinput.",
   },
   {
     question: "Is my connection private and local?",
     answer:
-      "Everything stays 100% on your local Wi-Fi network with no cloud relay or external account, and every session requires a QR pairing token.",
+      "Rein runs on your local network with no cloud relay or account. Other devices connect with the access token from the QR code on the host's Settings page, so others on your network can't control your PC.",
   },
   {
-    question: "What if my phone cannot open the QR code link?",
+    question: "Can more than one device connect?",
     answer:
-      "Make sure both devices are on the same Wi-Fi network (not an isolated guest network) and allow Rein or port 3000 through your PC firewall.",
+      "Yes. Multiple clients can connect to the same host and share its existing desktop session.",
+  },
+  {
+    question: "My phone can't connect or shows a black screen. What now?",
+    answer:
+      "Put both devices on the same network (not an isolated guest network), allow 3000/TCP and 4000–4050/UDP through the host firewall, and check that gst-launch-1.0 runs. If you open the Rein address without scanning the QR code, you'll see \"Disconnected from host\" — scan the QR code from Settings.",
   },
 ];
 
@@ -178,7 +242,7 @@ export default function LandingPage() {
 
   const primaryAsset =
     hostOS === "linux"
-      ? release?.linuxAppImage ?? release?.linuxDeb ?? null
+      ? release?.linuxAppImage ?? null
       : release?.windowsInstaller ?? null;
 
   const primaryHref = primaryAsset?.browser_download_url ?? release?.releaseUrl ?? RELEASES_PAGE_URL;
@@ -187,7 +251,6 @@ export default function LandingPage() {
     setupTab === "windows"
       ? release?.windowsInstaller?.browser_download_url ?? release?.releaseUrl ?? RELEASES_PAGE_URL
       : release?.linuxAppImage?.browser_download_url ??
-        release?.linuxDeb?.browser_download_url ??
         release?.releaseUrl ??
         RELEASES_PAGE_URL;
 
@@ -201,7 +264,7 @@ export default function LandingPage() {
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 pt-8 pb-10 sm:px-6 mt-5">
         <div className="space-y-4">
           <p className="font-mono text-xs font-bold tracking-wider text-zinc-600 uppercase">
-            WIRELESS PC GAMEPAD, TRACKPAD &amp; SCREEN MIRROR • ZERO PHONE APP
+            BROWSER-BASED REMOTE DESKTOP • TRACKPAD, KEYBOARD &amp; GAMEPAD • NO CLIENT APP
           </p>
 
           {/* PadParty-Style 2-Box Chamfered Hero */}
@@ -269,7 +332,7 @@ export default function LandingPage() {
                     <FlipWords
                       words={[
                         "WIRELESS GAMEPAD",
-                        "60FPS SCREEN MIRROR",
+                        "SCREEN MIRROR",
                         "POCKET TRACKPAD",
                         "REMOTE KEYBOARD",
                       ]}
@@ -278,8 +341,9 @@ export default function LandingPage() {
                 </h1>
 
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-                  Play PC games, control your desktop, and stream low-latency video and audio over
-                  local Wi-Fi. Scan the QR code and play directly in any mobile browser.
+                  View and control your PC from a phone, tablet, or another computer on your local
+                  network — with screen mirroring, audio, touch gestures, keyboard, and a virtual
+                  gamepad. Scan the QR code and use it straight from the browser.
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5 font-mono text-xs sm:grid-cols-4">
@@ -288,16 +352,16 @@ export default function LandingPage() {
                     <p className="text-zinc-600">Host App</p>
                   </div>
                   <div className="border border-zinc-200 bg-purple-50 px-3 py-2">
-                    <p className="font-bold text-violet-700">60 FPS</p>
+                    <p className="font-bold text-violet-700">UP TO 120 FPS</p>
                     <p className="text-zinc-600">H.264 Stream</p>
                   </div>
                   <div className="border border-zinc-200 bg-purple-50 px-3 py-2">
-                    <p className="font-bold text-violet-700">~6 MS</p>
-                    <p className="text-zinc-600">LAN Input</p>
+                    <p className="font-bold text-violet-700">MULTI-CLIENT</p>
+                    <p className="text-zinc-600">Same Desktop</p>
                   </div>
                   <div className="border border-zinc-200 bg-purple-50 px-3 py-2">
                     <p className="font-bold text-violet-700">0 APPS</p>
-                    <p className="text-zinc-600">Browser Only</p>
+                    <p className="text-zinc-600">Browser Client</p>
                   </div>
                 </div>
               </div>
@@ -358,19 +422,19 @@ export default function LandingPage() {
               <div className="mt-4 divide-y divide-zinc-200 font-mono text-xs">
                 <div className="flex justify-between py-2">
                   <span className="font-bold text-violet-400">STREAM</span>
-                  <span className="font-semibold text-white/90">H.264 + OPUS 60FPS</span>
+                  <span className="font-semibold text-white/90">H.264 VIDEO + OPUS AUDIO</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="font-bold text-cyan-400">INPUT</span>
-                  <span className="font-semibold text-white/90">GAMEPAD / TOUCH / KEY</span>
+                  <span className="font-semibold text-white/90">TOUCH / KEYS / GAMEPAD</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="font-bold text-amber-400">CLIENT</span>
-                  <span className="font-semibold text-white/90">ANY MOBILE BROWSER</span>
+                  <span className="font-semibold text-white/90">MODERN WEB BROWSER</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="font-bold text-indigo-400">NETWORK</span>
-                  <span className="font-semibold text-white/90">100% LOCAL WI-FI</span>
+                  <span className="font-semibold text-white/90">LOCAL NETWORK ONLY</span>
                 </div>
               </div>
             </div>
@@ -484,40 +548,44 @@ export default function LandingPage() {
                   </div>
                 </motion.a>
 
-                <motion.a
-                  href={
-                    release?.linuxDeb?.browser_download_url ??
-                    release?.releaseUrl ??
-                    RELEASES_PAGE_URL
-                  }
-                  whileHover={{ y: -4 }}
-                  whileTap={{ y: 1 }}
-                  className="chamfer-box block bg-indigo-400 p-0.5 transition hover:bg-white"
-                >
-                  <div className="chamfer-box-inner flex h-full flex-col justify-between bg-white p-5">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-zinc-950">
-                          <Package className="h-5 w-5 text-indigo-700" />
-                          DEBIAN / UBUNTU
-                        </span>
-                        <span className="border border-zinc-300 bg-indigo-50 px-2 py-0.5 font-mono text-xs font-bold text-indigo-800">
-                          .DEB
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-xs text-zinc-600">Native .deb package</p>
-                    </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-3 font-mono text-xs">
-                      <span className="font-bold text-zinc-700">
-                        {release?.linuxDeb ? formatBytes(release.linuxDeb.size) : "PACKAGE"}
-                      </span>
-                      <span className="chamfer-btn inline-flex items-center gap-1.5 bg-zinc-950 px-3.5 py-2 font-bold text-white">
-                        <Download className="h-3.5 w-3.5" />
-                        DOWNLOAD
-                      </span>
-                    </div>
+                <div className="chamfer-box block bg-zinc-700 p-0.5">
+                  <div className="chamfer-box-inner flex h-full flex-col bg-zinc-900 p-5 text-white">
+                    <span className="inline-flex items-center gap-2 font-display text-lg font-bold">
+                      <Wrench className="h-5 w-5 text-amber-400" />
+                      BEFORE YOU INSTALL
+                    </span>
+                    <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-300">
+                      <li>
+                        • Install <strong className="text-white">GStreamer 1.0</strong> on the host
+                        PC
+                      </li>
+                      <li>
+                        • Windows gamepad: install the{" "}
+                        <a
+                          href="https://github.com/nefarius/ViGEmBus/releases"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-violet-300 underline"
+                        >
+                          ViGEmBus driver
+                        </a>
+                      </li>
+                      <li>
+                        • Linux: give your user access to <code>/dev/uinput</code>
+                      </li>
+                      <li>
+                        • Open <strong className="text-white">3000/TCP</strong> and{" "}
+                        <strong className="text-white">4000–4050/UDP</strong>
+                      </li>
+                    </ul>
+                    <Link
+                      href="/docs"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-violet-300 uppercase hover:text-white"
+                    >
+                      FULL SETUP GUIDE →
+                    </Link>
                   </div>
-                </motion.a>
+                </div>
               </div>
             )}
           </div>
@@ -542,8 +610,8 @@ export default function LandingPage() {
                 Local Wi-Fi LAN
               </h2>
               <p className="mt-1.5 text-sm text-zinc-600">
-                Streams directly between your PC and phone on your local network — no cloud relay
-                or account required.
+                Streams directly between your PC and your devices on the local network — no cloud
+                relay or account required.
               </p>
             </SpotlightCard>
           </motion.div>
@@ -558,14 +626,15 @@ export default function LandingPage() {
                   <Zap className="h-5 w-5" />
                 </div>
                 <span className="font-display text-2xl font-bold text-cyan-700">
-                  <CountUp target={60} suffix=" FPS" />
+                  <CountUp target={120} suffix=" FPS" />
                 </span>
               </div>
               <h2 className="font-display text-lg font-bold text-zinc-950 uppercase">
-                Ultra-Low Latency
+                Low-Latency Streaming
               </h2>
               <p className="mt-1.5 text-sm text-zinc-600">
-                Powered by GStreamer H.264 and WebRTC for smooth mirroring and instant gamepad input.
+                GStreamer H.264 and WebRTC, with Performance, Balanced, or Quality presets and up to
+                120 FPS (or unlimited).
               </p>
             </SpotlightCard>
           </motion.div>
@@ -587,8 +656,8 @@ export default function LandingPage() {
                 QR Token Security
               </h2>
               <p className="mt-1.5 text-sm text-zinc-600">
-                Every session pairs via QR code and authentication token straight in your mobile
-                browser.
+                Devices pair by scanning the QR code on the host's Settings page, which carries an
+                access token.
               </p>
             </SpotlightCard>
           </motion.div>
@@ -713,25 +782,82 @@ export default function LandingPage() {
                 </h2>
               </div>
               <p className="font-mono text-xs font-semibold text-zinc-600">
-                QR PAIRING • GAMEPAD • SCREEN MIRROR
+                QR PAIRING • TRACKPAD • GAMEPAD • SCREEN MIRROR
               </p>
             </div>
 
             <div className="overflow-hidden border-2 border-zinc-900 bg-zinc-950">
-              {/* Replace with <video controls src="./demo.mp4" /> or a YouTube iframe */}
-              <div className="flex aspect-video w-full flex-col items-center justify-center p-6 text-center text-white">
-                <div className="chamfer-btn mb-3 flex h-14 w-14 items-center justify-center bg-violet-600 text-white">
-                  <Play className="ml-0.5 h-6 w-6" />
+              {DEMO_VIDEO_SRC ? (
+                DEMO_IS_EMBED ? (
+                  <iframe
+                    src={DEMO_VIDEO_SRC}
+                    title="Rein demo video"
+                    className="aspect-video w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={DEMO_VIDEO_SRC}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full bg-black"
+                  />
+                )
+              ) : (
+                <div className="flex aspect-video w-full flex-col items-center justify-center p-6 text-center text-white">
+                  <div className="chamfer-btn mb-3 flex h-14 w-14 items-center justify-center bg-violet-600 text-white">
+                    <Play className="ml-0.5 h-6 w-6" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold uppercase">Demo Video Coming Soon</h3>
+                  <p className="mt-1 max-w-md text-xs text-zinc-400">
+                    A walkthrough of pairing, trackpad, gamepad, and screen mirroring will be
+                    available here shortly.
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-bold uppercase">Demo Video Slot</h3>
-                <p className="mt-1 max-w-md text-xs text-zinc-400">
-                  Add your gameplay &amp; QR pairing recording at{" "}
-                  <code className="bg-zinc-800 px-1.5 py-0.5 text-purple-200">
-                    public/demo.mp4
-                  </code>{" "}
-                  or embed a YouTube video here.
-                </p>
-              </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* More Features */}
+        <section id="more-features" className="chamfer-box bg-zinc-900 p-0.5">
+          <div className="chamfer-box-inner bg-white p-6 sm:p-10">
+            <div className="mb-8 text-center sm:text-left">
+              <span className="font-mono text-xs font-bold tracking-widest text-violet-600 uppercase">
+                AND MORE
+              </span>
+              <h2 className="font-display mt-1 text-3xl font-bold tracking-tight text-zinc-950 uppercase sm:text-4xl">
+                Beyond Input &amp; Mirroring
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {MORE_FEATURES.map((feature, index) => {
+                const Icon = feature.icon;
+                return (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.25, delay: index * 0.05 }}
+                    whileHover={{ y: -4 }}
+                    className="chamfer-box bg-zinc-900 p-0.5 transition-colors hover:bg-violet-600"
+                  >
+                    <SpotlightCard className="chamfer-box-inner group h-full bg-purple-50 p-5">
+                      <div className="mb-3 inline-flex border border-zinc-300 bg-white p-2 text-violet-600 transition-transform duration-300 group-hover:scale-110 group-hover:border-violet-600">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <h3 className="font-display text-base font-bold text-zinc-950">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-600">{feature.detail}</p>
+                    </SpotlightCard>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -798,7 +924,7 @@ export default function LandingPage() {
                   Quick Installation Guide
                 </h2>
                 <p className="mt-1 text-sm text-zinc-600">
-                  3 steps to get Rein running on Windows or Linux.
+                  3 steps to get Rein running on a Windows or Linux host.
                 </p>
               </div>
               <div className="inline-flex self-start border-2 border-zinc-900 bg-purple-50 p-1 font-mono text-xs font-bold">
@@ -847,12 +973,9 @@ export default function LandingPage() {
                         transition={{ duration: 0.18 }}
                         className="space-y-2"
                       >
-                        <CopyCodeBlock
-                          label="PowerShell (Winget)"
-                          command="winget install GStreamer.GStreamer"
-                        />
                         <p className="text-xs text-zinc-600">
-                          Or download the MSVC runtime installer at{" "}
+                          Download the <strong>MSVC 64-bit</strong> runtime and development
+                          installers from{" "}
                           <a
                             href="https://gstreamer.freedesktop.org/download/"
                             target="_blank"
@@ -861,8 +984,11 @@ export default function LandingPage() {
                           >
                             gstreamer.freedesktop.org
                           </a>
-                          .
+                          , choose the <strong>Complete</strong> install type, and add{" "}
+                          <code className="bg-zinc-200 px-1">C:\gstreamer\1.0\msvc_x86_64\bin</code>{" "}
+                          to your PATH. Then verify:
                         </p>
+                        <CopyCodeBlock label="Verify" command="gst-launch-1.0 --version" />
                       </motion.div>
                     ) : (
                       <motion.div
@@ -871,11 +997,19 @@ export default function LandingPage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.18 }}
+                        className="space-y-2"
                       >
                         <CopyCodeBlock
                           label="Ubuntu / Debian"
-                          command="sudo apt install gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly"
+                          command={"sudo apt-get install -y \\\n  gstreamer1.0-tools \\\n  gstreamer1.0-plugins-base \\\n  gstreamer1.0-plugins-good \\\n  gstreamer1.0-plugins-bad \\\n  gstreamer1.0-plugins-ugly \\\n  gstreamer1.0-libav"}
                         />
+                        <p className="text-xs text-zinc-600">
+                          Arch, Fedora, and NixOS commands are in the{" "}
+                          <Link href="/docs#prerequisites" className="font-semibold text-violet-700 underline">
+                            setup docs
+                          </Link>
+                          .
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -890,8 +1024,8 @@ export default function LandingPage() {
                   <h3 className="font-bold text-zinc-950">Download &amp; Launch Rein</h3>
                   <p className="mt-1 mb-3 text-xs text-zinc-600">
                     {setupTab === "windows"
-                      ? "Run the .exe installer and allow local network access in Windows Firewall."
-                      : "Make the .AppImage executable (chmod +x) or install the .deb package."}
+                      ? "Run the .exe installer and allow Rein through Windows Firewall on private networks. For the virtual gamepad, also install the ViGEmBus driver."
+                      : "Make the .AppImage executable (chmod +x) and run it. Give your user access to /dev/uinput for mouse, keyboard, and gamepad input."}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <a
@@ -902,7 +1036,7 @@ export default function LandingPage() {
                       <span>
                         {setupTab === "windows"
                           ? "DOWNLOAD WINDOWS (.EXE)"
-                          : "DOWNLOAD LINUX"}
+                          : "DOWNLOAD LINUX (.APPIMAGE)"}
                       </span>
                     </a>
                     <Link
@@ -922,12 +1056,14 @@ export default function LandingPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <h3 className="flex items-center gap-2 font-bold text-zinc-950">
-                    Scan the QR Code &amp; Play
+                    Scan the QR Code &amp; Connect
                     <QrCode className="h-4 w-4 text-violet-600" />
                   </h3>
                   <p className="mt-1 text-xs text-zinc-600">
-                    Connect your phone and PC to the same Wi-Fi, scan the QR code in Rein, and
-                    switch to Gamepad or Trackpad mode.
+                    Make sure 3000/TCP and 4000–4050/UDP are open on the host. Open Rein&apos;s
+                    Settings page on the PC (<code className="bg-zinc-200 px-1">localhost:3000/settings</code>),
+                    scan the QR code from a device on the same network, then switch to Trackpad or
+                    Gamepad.
                   </p>
                 </div>
               </div>
