@@ -259,3 +259,14 @@ body {
     0 calc(100% - 9px)
   );
 }
+
+/* Keep section headings visible below the sticky navbar when jumping to #anchors */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Docs sidebar: thin scrollbar when it is taller than the screen */
+.docs-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #a78bfa transparent;
+}

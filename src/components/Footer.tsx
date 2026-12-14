@@ -25,8 +25,8 @@ export default function Footer() {
                 </div>
               </div>
               <p className="rein-muted mt-3 max-w-sm text-sm leading-relaxed">
-                Turn your phone, tablet, or laptop into a wireless gamepad, trackpad, keyboard, and
-                low-latency screen mirror over local Wi-Fi.
+                View and control your Windows or Linux PC from a phone, tablet, or laptop browser —
+                screen mirroring, trackpad, keyboard, and virtual gamepad over your local network.
               </p>
             </div>
 

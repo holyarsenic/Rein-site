@@ -15,9 +15,9 @@ const bodyFont = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Rein — Wireless Gamepad & PC Screen Mirror | AOSSIE",
+  title: "Rein — Browser-Based Remote Desktop, Trackpad & Gamepad | AOSSIE",
   description:
-    "Turn your phone or tablet into a wireless gamepad, trackpad, and low-latency PC screen mirror over local Wi-Fi. Built for gaming under AOSSIE.",
+    "View and control your Windows or Linux PC from any browser on your local network: screen mirroring, audio, touch gestures, keyboard, virtual gamepad, clipboard, and file sharing. An AOSSIE open-source project.",
   icons: {
     icon: "./app_icon/Icon.svg",
   },

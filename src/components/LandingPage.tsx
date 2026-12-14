@@ -1,10 +1,13 @@
 "use client";
 
 import {
+  Activity,
   BookOpen,
+  ClipboardCopy,
   ChevronDown,
   Download,
   ExternalLink,
+  FolderOpen,
   Gamepad2,
   GitFork,
   Github,
@@ -15,12 +18,15 @@ import {
   MessageCircle,
   Monitor,
   MousePointer2,
-  Package,
+  Palette,
   Play,
   QrCode,
+  SlidersHorizontal,
   Star,
   Terminal,
+  Volume2,
   Wifi,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -48,13 +54,22 @@ import {
   type RepoStats,
 } from "@/lib/releases";
 
+/**
+ * Demo video for the "See Rein in Action" section.
+ * - A file in public/: "./demo.mp4"
+ * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
+ * Leave empty to show the "coming soon" placeholder.
+ */
+const DEMO_VIDEO_SRC = "";
+const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
+
 const SHOWCASE_FEATURES = [
   {
     id: "gamepad",
     number: "01",
     icon: Gamepad2,
     title: "Customisable Virtual Gamepad",
-    subtitle: "Xbox-style controller on any phone",
+    subtitle: "Xbox-style controls on your phone",
     description:
       "Play PC games from your couch with dual analog sticks, D-pad, LB/RB, LT/RT triggers, and a drag-and-resize layout saved in your browser.",
     highlights: ["Dual Analog + Triggers", "Custom Button Layout", "ViGEmBus & uinput"],
@@ -130,26 +145,65 @@ const INPUT_MODES = [
   },
 ];
 
+const MORE_FEATURES = [
+  {
+    icon: ClipboardCopy,
+    title: "Clipboard Sync",
+    detail: "Copy host clipboard text to your device, or paste text from your device into the host.",
+  },
+  {
+    icon: FolderOpen,
+    title: "File Sharing",
+    detail:
+      "Browse the host's shared folder, upload with drag-and-drop (up to 512 MB per file), and download files.",
+  },
+  {
+    icon: Volume2,
+    title: "Desktop Audio",
+    detail:
+      "Stream host audio alongside video with Opus. Playback starts muted because of browser autoplay rules.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Stream Settings",
+    detail:
+      "Choose Performance, Balanced, or Quality, and 24, 30, 60, 120 FPS or unlimited from the host settings.",
+  },
+  {
+    icon: Palette,
+    title: "Themes & Keep Awake",
+    detail: "Eight light and dark themes, plus Keep Awake so your phone screen stays on.",
+  },
+  {
+    icon: Activity,
+    title: "Debug Page",
+    detail:
+      "The /debug page shows connection status, latency and throughput charts, and server/client logs.",
+  },
+];
+
 const TECH_STACK = [
   {
     name: "GStreamer",
     role: "H.264 Video & Opus Audio",
-    detail: "Hardware-friendly low-latency desktop and game audio streaming.",
+    detail:
+      "Captures the host desktop (DXGI on Windows, X11 or PipeWire on Linux) and encodes video and audio.",
   },
   {
     name: "WebRTC",
-    role: "Peer-to-Peer LAN Transport",
-    detail: "Sub-frame local network delivery straight to mobile browsers.",
+    role: "Real-Time LAN Transport",
+    detail: "Delivers video, audio, and input channels to the browser over your local network.",
   },
   {
     name: "Electron + React",
-    role: "Cross-Platform Host & Client",
-    detail: "Runs natively on Windows and Linux with a responsive browser UI.",
+    role: "Desktop Host & Browser Client",
+    detail: "Electron host app for Windows and Linux; React (TanStack Start) client in any modern browser.",
   },
   {
-    name: "Native Drivers",
+    name: "Native Input",
     role: "ViGEmBus & uinput",
-    detail: "OS-level virtual Xbox gamepad, mouse, and keyboard events.",
+    detail:
+      "System-level mouse, keyboard, and virtual gamepad input — ViGEmBus on Windows, /dev/uinput on Linux.",
   },
 ];
 
@@ -157,27 +211,37 @@ const FAQS = [
   {
     question: "Do I need to install an app on my phone?",
     answer:
-      "No. Rein runs directly in Chrome, Safari, or any modern mobile browser. Just scan the QR code shown on your PC.",
+      "No. Rein's client runs in a modern browser on your phone, tablet, or another computer. Only the host PC needs Rein installed.",
+  },
+  {
+    question: "Which operating systems can run the Rein host?",
+    answer:
+      "Windows and Linux. macOS is not supported as a host. On Linux Wayland, screen capture needs a working PipeWire + XDG Desktop Portal setup.",
   },
   {
     question: "Why do I need GStreamer on my host PC?",
     answer:
-      "Rein uses GStreamer to capture your desktop and game audio with ultra-low latency before streaming it to your phone over WebRTC.",
+      "Rein uses a system-installed GStreamer 1.0 (with the good, bad, and ugly plugin sets) to capture and encode your desktop and audio before streaming it over WebRTC. gst-launch-1.0 must be on your PATH.",
   },
   {
     question: "Does Rein work with PC controller games?",
     answer:
-      "Yes. Rein includes an Xbox-style virtual gamepad with dual analog sticks, triggers, and D-pad powered by ViGEmBus on Windows and uinput on Linux.",
+      "Yes. On Windows, Rein emulates an Xbox 360 controller — install the ViGEmBus driver first, otherwise virtual gamepad input is disabled. On Linux, your user needs access to /dev/uinput.",
   },
   {
     question: "Is my connection private and local?",
     answer:
-      "Everything stays 100% on your local Wi-Fi network with no cloud relay or external account, and every session requires a QR pairing token.",
+      "Rein runs on your local network with no cloud relay or account. Other devices connect with the access token from the QR code on the host's Settings page, so others on your network can't control your PC.",
   },
   {
-    question: "What if my phone cannot open the QR code link?",
+    question: "Can more than one device connect?",
     answer:
-      "Make sure both devices are on the same Wi-Fi network (not an isolated guest network) and allow Rein or port 3000 through your PC firewall.",
+      "Yes. Multiple clients can connect to the same host and share its existing desktop session.",
+  },
+  {
+    question: "My phone can't connect or shows a black screen. What now?",
+    answer:
+      "Put both devices on the same network (not an isolated guest network), allow 3000/TCP and 4000–4050/UDP through the host firewall, and check that gst-launch-1.0 runs. If you open the Rein address without scanning the QR code, you'll see \"Disconnected from host\" — scan the QR code from Settings.",
   },
 ];
 
@@ -213,7 +277,7 @@ export default function LandingPage() {
 
   const primaryAsset =
     hostOS === "linux"
-      ? release?.linuxAppImage ?? release?.linuxDeb ?? null
+      ? release?.linuxAppImage ?? null
       : release?.windowsInstaller ?? null;
 
   const primaryHref = primaryAsset?.browser_download_url ?? release?.releaseUrl ?? RELEASES_PAGE_URL;
@@ -222,7 +286,6 @@ export default function LandingPage() {
     setupTab === "windows"
       ? release?.windowsInstaller?.browser_download_url ?? release?.releaseUrl ?? RELEASES_PAGE_URL
       : release?.linuxAppImage?.browser_download_url ??
-        release?.linuxDeb?.browser_download_url ??
         release?.releaseUrl ??
         RELEASES_PAGE_URL;
 
@@ -322,7 +385,7 @@ export default function LandingPage() {
                     <FlipWords
                       words={[
                         "WIRELESS GAMEPAD",
-                        "60FPS SCREEN MIRROR",
+                        "SCREEN MIRROR",
                         "POCKET TRACKPAD",
                         "REMOTE KEYBOARD",
                       ]}
@@ -341,12 +404,12 @@ export default function LandingPage() {
                     <p className="rein-muted">Host App</p>
                   </div>
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
-                    <p className="rein-pink-text font-bold">60 FPS</p>
+                    <p className="rein-pink-text font-bold">UP TO 120 FPS</p>
                     <p className="rein-muted">H.264 Stream</p>
                   </div>
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
-                    <p className="rein-accent-text font-bold">~6 MS</p>
-                    <p className="rein-muted">LAN Input</p>
+                    <p className="rein-accent-text font-bold">MULTI-CLIENT</p>
+                    <p className="rein-muted">Same Desktop</p>
                   </div>
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
                     <p className="rein-pink-text font-bold">0 APPS</p>
@@ -411,7 +474,7 @@ export default function LandingPage() {
               <div className="rein-divider mt-4 divide-y font-mono text-xs">
                 <div className="flex justify-between py-2">
                   <span className="rein-pink-text font-bold">STREAM</span>
-                  <span className="rein-text font-semibold">H.264 + OPUS 60FPS</span>
+                  <span className="rein-text font-semibold">H.264 VIDEO + OPUS AUDIO</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="rein-accent-text font-bold">INPUT</span>
@@ -537,40 +600,47 @@ export default function LandingPage() {
                   </div>
                 </motion.a>
 
-                <motion.a
-                  href={
-                    release?.linuxDeb?.browser_download_url ??
-                    release?.releaseUrl ??
-                    RELEASES_PAGE_URL
-                  }
-                  whileHover={{ y: -4 }}
-                  whileTap={{ y: 1 }}
-                  className="chamfer-box rein-frame block p-0.5 transition"
-                >
+                <div className="chamfer-box rein-frame block p-0.5">
                   <div className="chamfer-box-inner rein-surface-alt flex h-full flex-col justify-between p-5">
                     <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-display rein-text inline-flex items-center gap-2 text-lg font-bold">
-                          <Package className="rein-accent-text h-5 w-5" />
-                          DEBIAN / UBUNTU
-                        </span>
-                        <span className="rein-surface rein-accent-text rein-divider border px-2 py-0.5 font-mono text-xs font-bold">
-                          .DEB
-                        </span>
-                      </div>
-                      <p className="rein-muted mt-1.5 text-xs">Native .deb package</p>
-                    </div>
-                    <div className="rein-divider mt-5 flex items-center justify-between border-t pt-3 font-mono text-xs">
-                      <span className="rein-muted font-bold">
-                        {release?.linuxDeb ? formatBytes(release.linuxDeb.size) : "PACKAGE"}
+                      <span className="font-display rein-text inline-flex items-center gap-2 text-lg font-bold">
+                        <Wrench className="rein-pink-text h-5 w-5" />
+                        BEFORE YOU INSTALL
                       </span>
-                      <span className="chamfer-btn rein-accent-bg inline-flex items-center gap-1.5 px-3.5 py-2 font-bold">
-                        <Download className="h-3.5 w-3.5" />
-                        DOWNLOAD
-                      </span>
+                      <ul className="rein-muted mt-3 space-y-1.5 text-xs leading-relaxed">
+                        <li>
+                          • Install <strong className="rein-text">GStreamer 1.0</strong> on the host
+                          PC
+                        </li>
+                        <li>
+                          • Windows gamepad: install{" "}
+                          <a
+                            href="https://github.com/nefarius/ViGEmBus/releases"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rein-pink-text font-semibold underline"
+                          >
+                            ViGEmBus driver
+                          </a>
+                        </li>
+                        <li>
+                          • Linux: grant access to{" "}
+                          <code className="rein-surface rein-accent-text px-1">/dev/uinput</code>
+                        </li>
+                        <li>
+                          • Open <strong className="rein-text">3000/TCP</strong> and{" "}
+                          <strong className="rein-text">4000–4050/UDP</strong>
+                        </li>
+                      </ul>
                     </div>
+                    <Link
+                      href="/docs"
+                      className="rein-accent-text mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase hover:underline"
+                    >
+                      FULL SETUP GUIDE →
+                    </Link>
                   </div>
-                </motion.a>
+                </div>
               </div>
             )}
           </div>
@@ -595,8 +665,8 @@ export default function LandingPage() {
                 Local Wi-Fi LAN
               </h2>
               <p className="rein-muted mt-1.5 text-sm">
-                Streams directly between your PC and phone on your local network — no cloud relay
-                or account required.
+                Streams directly between your PC and your devices on the local network — no cloud
+                relay or account required.
               </p>
             </SpotlightCard>
           </motion.div>
@@ -611,14 +681,15 @@ export default function LandingPage() {
                   <Zap className="h-5 w-5" />
                 </div>
                 <span className="font-display rein-accent-text text-2xl font-bold">
-                  <CountUp target={60} suffix=" FPS" />
+                  <CountUp target={120} suffix=" FPS" />
                 </span>
               </div>
               <h2 className="font-display rein-text text-lg font-bold uppercase">
-                Ultra-Low Latency
+                Low-Latency Streaming
               </h2>
               <p className="rein-muted mt-1.5 text-sm">
-                Powered by GStreamer H.264 and WebRTC for smooth mirroring and instant gamepad input.
+                GStreamer H.264 and WebRTC, with Performance, Balanced, or Quality presets and up to
+                120 FPS (or unlimited).
               </p>
             </SpotlightCard>
           </motion.div>
@@ -640,8 +711,8 @@ export default function LandingPage() {
                 QR Token Security
               </h2>
               <p className="rein-muted mt-1.5 text-sm">
-                Every session pairs via QR code and authentication token straight in your mobile
-                browser.
+                Devices pair by scanning the QR code on the host&apos;s Settings page, which carries
+                an access token.
               </p>
             </SpotlightCard>
           </motion.div>
@@ -826,7 +897,6 @@ export default function LandingPage() {
                   Click any mode to inspect
                 </span>
               </div>
-
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {INPUT_MODES.map((mode) => {
                   const isModeActive = activeFeature === mode.featureIndex;
@@ -923,7 +993,7 @@ export default function LandingPage() {
                   Quick Installation Guide
                 </h2>
                 <p className="rein-muted mt-1 text-sm">
-                  3 steps to get Rein running on Windows or Linux.
+                  3 steps to get Rein running on a Windows or Linux host.
                 </p>
               </div>
               <div className="rein-surface-alt rein-divider inline-flex self-start border-2 p-1 font-mono text-xs font-bold">
@@ -972,12 +1042,9 @@ export default function LandingPage() {
                         transition={{ duration: 0.18 }}
                         className="space-y-2"
                       >
-                        <CopyCodeBlock
-                          label="PowerShell (Winget)"
-                          command="winget install GStreamer.GStreamer"
-                        />
                         <p className="rein-muted text-xs">
-                          Or download the MSVC runtime installer at{" "}
+                          Download the <strong className="rein-text">MSVC 64-bit</strong> runtime
+                          and development installers from{" "}
                           <a
                             href="https://gstreamer.freedesktop.org/download/"
                             target="_blank"
@@ -986,8 +1053,14 @@ export default function LandingPage() {
                           >
                             gstreamer.freedesktop.org
                           </a>
-                          .
+                          , choose the <strong className="rein-text">Complete</strong> install type,
+                          and add{" "}
+                          <code className="rein-surface rein-accent-text px-1">
+                            C:\gstreamer\1.0\msvc_x86_64\bin
+                          </code>{" "}
+                          to your PATH. Then verify:
                         </p>
+                        <CopyCodeBlock label="Verify" command="gst-launch-1.0 --version" />
                       </motion.div>
                     ) : (
                       <motion.div
@@ -996,11 +1069,19 @@ export default function LandingPage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.18 }}
+                        className="space-y-2"
                       >
                         <CopyCodeBlock
                           label="Ubuntu / Debian"
-                          command="sudo apt install gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly"
+                          command={"sudo apt-get install -y \\\n  gstreamer1.0-tools \\\n  gstreamer1.0-plugins-base \\\n  gstreamer1.0-plugins-good \\\n  gstreamer1.0-plugins-bad \\\n  gstreamer1.0-plugins-ugly \\\n  gstreamer1.0-libav"}
                         />
+                        <p className="text-xs text-zinc-600">
+                          Arch, Fedora, and NixOS commands are in the{" "}
+                          <Link href="/docs#prerequisites" className="font-semibold text-violet-700 underline">
+                            setup docs
+                          </Link>
+                          .
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -1015,8 +1096,8 @@ export default function LandingPage() {
                   <h3 className="rein-text font-bold">Download &amp; Launch Rein</h3>
                   <p className="rein-muted mt-1 mb-3 text-xs">
                     {setupTab === "windows"
-                      ? "Run the .exe installer and allow local network access in Windows Firewall."
-                      : "Make the .AppImage executable (chmod +x) or install the .deb package."}
+                      ? "Run the .exe installer and allow Rein through Windows Firewall on private networks. For the virtual gamepad, also install the ViGEmBus driver."
+                      : "Make the .AppImage executable (chmod +x) and run it. Give your user access to /dev/uinput for mouse, keyboard, and gamepad input."}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <a
@@ -1027,7 +1108,7 @@ export default function LandingPage() {
                       <span>
                         {setupTab === "windows"
                           ? "DOWNLOAD WINDOWS (.EXE)"
-                          : "DOWNLOAD LINUX"}
+                          : "DOWNLOAD LINUX (.APPIMAGE)"}
                       </span>
                     </a>
                     <Link
@@ -1047,12 +1128,17 @@ export default function LandingPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <h3 className="rein-text flex items-center gap-2 font-bold">
-                    Scan the QR Code &amp; Play
+                    Scan the QR Code &amp; Connect
                     <QrCode className="rein-pink-text h-4 w-4" />
                   </h3>
                   <p className="rein-muted mt-1 text-xs">
-                    Connect your phone and PC to the same Wi-Fi, scan the QR code in Rein, and
-                    switch to Gamepad or Trackpad mode.
+                    Make sure 3000/TCP and 4000–4050/UDP are open on the host. Open Rein&apos;s
+                    Settings page on the PC (
+                    <code className="rein-surface rein-accent-text px-1">
+                      localhost:3000/settings
+                    </code>
+                    ), scan the QR code from a device on the same network, then switch to Trackpad
+                    or Gamepad.
                   </p>
                 </div>
               </div>

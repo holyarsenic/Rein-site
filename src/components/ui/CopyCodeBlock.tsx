@@ -7,9 +7,11 @@ import { useState } from "react";
 interface CopyCodeBlockProps {
   label: string;
   command: string;
+  /** Show the "$" shell prompt. Turn off for config snippets. */
+  showPrompt?: boolean;
 }
 
-export default function CopyCodeBlock({ label, command }: CopyCodeBlockProps) {
+export default function CopyCodeBlock({ label, command, showPrompt = true }: CopyCodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -69,9 +71,9 @@ export default function CopyCodeBlock({ label, command }: CopyCodeBlockProps) {
           </motion.button>
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto px-3.5 py-3 font-mono text-xs">
-          <span className="rein-pink-text select-none font-bold">$</span>
-          <code className="rein-text whitespace-nowrap">{command}</code>
+        <div className="flex items-start gap-2 overflow-x-auto px-3.5 py-3 font-mono text-xs leading-relaxed">
+          {showPrompt && <span className="rein-pink-text select-none font-bold">$</span>}
+          <code className="rein-text whitespace-pre">{command}</code>
         </div>
       </div>
     </div>
