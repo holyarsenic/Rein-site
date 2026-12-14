@@ -533,9 +533,9 @@ export default function DocsPage() {
                   href={`${REPO_URL}/issues`}
                   target="_blank"
                   rel="noreferrer"
-                  className="chamfer-btn inline-block bg-zinc-900 p-0.5 transition hover:bg-violet-600"
+                  className="chamfer-btn rein-frame inline-block p-0.5 transition"
                 >
-                  <span className="chamfer-btn-inner inline-flex items-center gap-1.5 bg-purple-100 px-4 py-2 font-mono text-xs font-bold text-zinc-950 uppercase">
+                  <span className="chamfer-btn-inner rein-accent-bg inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase">
                     <span>STILL STUCK? OPEN AN ISSUE</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </span>
@@ -544,7 +544,7 @@ export default function DocsPage() {
                   href={WIKI_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-zinc-900 bg-white px-4 py-2 font-mono text-xs font-bold text-zinc-900 uppercase transition hover:bg-purple-100"
+                  className="rein-surface-alt rein-divider rein-text inline-flex items-center gap-1.5 border px-4 py-2 font-mono text-xs font-bold uppercase transition hover:opacity-80"
                 >
                   <span>ARCHITECTURE WIKI</span>
                   <ExternalLink className="h-3.5 w-3.5" />

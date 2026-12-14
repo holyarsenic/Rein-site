@@ -71,7 +71,9 @@ export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarPr
                   key={item.label}
                   href={item.href}
                   onMouseEnter={() => setHovered(item.label)}
-                  className="rein-text relative inline-flex items-center gap-1.5 px-3 py-1.5 uppercase transition-colors"
+                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 uppercase transition-colors ${
+                    isHovered ? "rein-on-accent" : "rein-text"
+                  }`}
                 >
                   {isHovered && (
                     <motion.span
