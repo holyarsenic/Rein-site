@@ -1075,9 +1075,9 @@ export default function LandingPage() {
                           label="Ubuntu / Debian"
                           command={"sudo apt-get install -y \\\n  gstreamer1.0-tools \\\n  gstreamer1.0-plugins-base \\\n  gstreamer1.0-plugins-good \\\n  gstreamer1.0-plugins-bad \\\n  gstreamer1.0-plugins-ugly \\\n  gstreamer1.0-libav"}
                         />
-                        <p className="text-xs text-zinc-600">
+                        <p className="rein-muted text-xs">
                           Arch, Fedora, and NixOS commands are in the{" "}
-                          <Link href="/docs#prerequisites" className="font-semibold text-violet-700 underline">
+                          <Link href="/docs#prerequisites" className="rein-accent-text font-semibold underline">
                             setup docs
                           </Link>
                           .

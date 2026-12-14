@@ -29,7 +29,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dracula" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="en"
+      data-theme="dracula"
+      suppressHydrationWarning
+      className={`${displayFont.variable} ${bodyFont.variable}`}
+    >
+      <head>
+        <script
+          // Apply the saved theme before first paint so reloads don't flash Dracula
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("rein-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased">
         {children}
       </body>

@@ -70,10 +70,10 @@
   --rein-surface-alt: #efeae6;
   --rein-text: #291334;
   --rein-muted: #5c4768;
-  --rein-accent: #7366ff;
-  --rein-accent-hover: #5b4ee6;
+  --rein-accent: #5747ff;
+  --rein-accent-hover: #4433e6;
   --rein-accent-fg: #ffffff;
-  --rein-pink: #e47cdf;
+  --rein-pink: #b425ad;
   --rein-border: #291334;
 }
 
@@ -85,10 +85,10 @@
   --rein-surface-alt: #e5e9f0;
   --rein-text: #2e3440;
   --rein-muted: #4c566a;
-  --rein-accent: #5e81ac;
-  --rein-accent-hover: #4c6d96;
+  --rein-accent: #4a6990;
+  --rein-accent-hover: #3d5878;
   --rein-accent-fg: #eceff4;
-  --rein-pink: #81a1c1;
+  --rein-pink: #466a8e;
   --rein-border: #4c566a;
 }
 
@@ -115,10 +115,10 @@
   --rein-surface-alt: #ebf3d8;
   --rein-text: #1c2408;
   --rein-muted: #4b5e1e;
-  --rein-accent: #519903;
-  --rein-accent-hover: #417a02;
+  --rein-accent: #407802;
+  --rein-accent-hover: #346302;
   --rein-accent-fg: #ffffff;
-  --rein-pink: #84cc16;
+  --rein-pink: #4d770d;
   --rein-border: #365314;
 }
 
@@ -199,6 +199,10 @@ body {
   background-color: var(--rein-accent-hover);
 }
 
+.rein-on-accent {
+  color: var(--rein-accent-fg);
+}
+
 .rein-pink-bg {
   background-color: var(--rein-pink);
   color: var(--rein-accent-fg);
@@ -268,5 +272,22 @@ section[id] {
 /* Docs sidebar: thin scrollbar when it is taller than the screen */
 .docs-sidebar {
   scrollbar-width: thin;
-  scrollbar-color: #a78bfa transparent;
+  scrollbar-color: var(--rein-accent) transparent;
+}
+
+/* Tailwind 4 no longer gives buttons a pointer cursor; restore it for everything clickable */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
