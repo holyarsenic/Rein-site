@@ -11,7 +11,6 @@ export interface LatestReleaseInfo {
   releaseUrl: string;
   windowsInstaller: ReleaseAsset | null;
   linuxAppImage: ReleaseAsset | null;
-  linuxDeb: ReleaseAsset | null;
 }
 
 export const REPO_URL = "https://github.com/AOSSIE-Org/Rein";
@@ -79,18 +78,16 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<LatestRe
 
   const assets = data.assets ?? [];
   const windowsInstaller =
-    assets.find((a) => a.name.toLowerCase().endsWith(".exe") && !a.name.includes("blockmap")) ??
+    assets.find((a) => a.name.toLowerCase().endsWith(".exe")) ??
     null;
+  // Rein's electron-builder config ships an NSIS .exe for Windows and an .AppImage for Linux.
   const linuxAppImage =
     assets.find((a) => a.name.toLowerCase().endsWith(".appimage")) ?? null;
-  const linuxDeb =
-    assets.find((a) => a.name.toLowerCase().endsWith(".deb")) ?? null;
 
   return {
     version: data.tag_name ?? "Latest",
     releaseUrl: data.html_url ?? RELEASES_PAGE_URL,
     windowsInstaller,
     linuxAppImage,
-    linuxDeb,
   };
 }

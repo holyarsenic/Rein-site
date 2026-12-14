@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Download, Gamepad2, Github, Layers, Play, Star, Wrench } from "lucide-react";
+import { BookOpen, Download, Gamepad2, Github, Layers, Play, Sparkles, Star, Wrench } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -15,6 +15,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: "Features", href: "/#features", icon: Gamepad2 },
   { label: "Demo", href: "/#demo", icon: Play },
+  { label: "More", href: "/#more-features", icon: Sparkles },
   { label: "Stack", href: "/#stack", icon: Layers },
   { label: "Setup", href: "/#install", icon: Wrench },
   { label: "Docs", href: "/docs", icon: BookOpen },

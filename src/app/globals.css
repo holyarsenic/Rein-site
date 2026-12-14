@@ -84,3 +84,8 @@ body {
     0 calc(100% - 9px)
   );
 }
+
+/* Keep section headings visible below the sticky navbar when jumping to #anchors */
+section[id] {
+  scroll-margin-top: 6rem;
+}
