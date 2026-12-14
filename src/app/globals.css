@@ -82,7 +82,7 @@
   --rein-accent-hover: #4433e6;
   --rein-accent-fg: #ffffff;
   --rein-pink: #b425ad;
-  --rein-tertiary: #b7791f;
+  --rein-tertiary: #8e5e18;
   --rein-tertiary-fg: #ffffff;
   --rein-border: #291334;
 }
@@ -194,6 +194,12 @@ body {
   color: var(--rein-text);
 }
 
+/* Recessed panel: the card colour darkened, so it reads darker than cards in every theme */
+.rein-inset {
+  background-color: color-mix(in srgb, var(--rein-surface-alt) 80%, #000);
+  color: var(--rein-text);
+}
+
 .rein-muted {
   color: var(--rein-muted);
 }
@@ -292,6 +298,13 @@ body {
 /* Keep section headings visible below the sticky navbar when jumping to #anchors */
 section[id] {
   scroll-margin-top: 6rem;
+}
+
+/* The navbar wraps to two rows on phones, so leave more room above sections */
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 8.5rem;
+  }
 }
 
 /* Tailwind 4 no longer gives buttons a pointer cursor; restore it for everything clickable */

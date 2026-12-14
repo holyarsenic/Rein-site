@@ -1,10 +1,22 @@
 "use client";
 
-import { BookOpen, Download, Gamepad2, Github, Layers, Play, Star, Wrench } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import {
+  BookOpen,
+  Download,
+  Gamepad2,
+  Github,
+  Layers,
+  Menu,
+  Play,
+  Star,
+  Wrench,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import SectionLink from "@/components/ui/SectionLink";
 import { REPO_URL } from "@/lib/releases";
 
 interface NavbarProps {
@@ -20,9 +32,26 @@ const NAV_ITEMS = [
   { label: "Docs", href: "/docs", icon: BookOpen },
 ];
 
-export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarProps) {
+// Plain <a> tags don't get Next.js's base path added, so include it for the fallback link
+const DEFAULT_DOWNLOAD_HREF = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/#downloads`;
+
+export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: NavbarProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the mobile menu with Escape or when the screen grows to desktop width
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
@@ -66,7 +95,7 @@ export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarPr
               const Icon = item.icon;
               const isHovered = hovered === item.label;
               return (
-                <Link
+                <SectionLink
                   key={item.label}
                   href={item.href}
                   onMouseEnter={() => setHovered(item.label)}
@@ -87,7 +116,7 @@ export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarPr
                     }`}
                   />
                   <span className="relative z-10">{item.label}</span>
-                </Link>
+                </SectionLink>
               );
             })}
           </nav>
@@ -123,9 +152,53 @@ export default function Navbar({ stars, downloadHref = "/#downloads" }: NavbarPr
               className="chamfer-btn rein-accent-bg inline-flex items-center gap-1.5 px-4 py-2 uppercase transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>DOWNLOAD</span>
+              <span className="hidden sm:inline">DOWNLOAD</span>
             </motion.a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="rein-surface-alt rein-divider rein-text inline-flex h-8 w-8 items-center justify-center border md:hidden"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
+
+          {/* Mobile menu: opens as a row inside the navbar so the chamfer clip doesn't cut it */}
+          <AnimatePresence initial={false}>
+            {menuOpen && (
+              <motion.nav
+                id="mobile-nav"
+                key="mobile-nav"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="w-full overflow-hidden md:hidden"
+              >
+                <ul className="rein-divider grid grid-cols-2 gap-1.5 border-t pt-3 pb-1 font-mono text-xs font-bold">
+                  {NAV_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <li key={item.label}>
+                        <SectionLink
+                          href={item.href}
+                          onBeforeNavigate={() => setMenuOpen(false)}
+                          className="rein-surface-alt rein-divider rein-text flex items-center gap-2 border px-3 py-2.5 uppercase"
+                        >
+                          <Icon className="rein-accent-text h-3.5 w-3.5" />
+                          {item.label}
+                        </SectionLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.nav>
+            )}
+          </AnimatePresence>
 
           {/* Live Scroll Progress Underline */}
           <motion.span

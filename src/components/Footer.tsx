@@ -1,6 +1,7 @@
 import { ExternalLink, Github, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { AOSSIE_URL, DISCORD_URL, REPO_URL } from "@/lib/releases";
+import SectionLink from "@/components/ui/SectionLink";
 
 export default function Footer() {
   return (
@@ -36,19 +37,19 @@ export default function Footer() {
               </h3>
               <ul className="rein-muted mt-3 space-y-2.5 font-mono text-xs font-semibold">
                 <li>
-                  <Link href="/#downloads" className="hover:underline">
+                  <SectionLink href="/#downloads" className="hover:underline">
                     &gt; DOWNLOAD REIN
-                  </Link>
+                  </SectionLink>
                 </li>
                 <li>
-                  <Link href="/#features" className="hover:underline">
+                  <SectionLink href="/#features" className="hover:underline">
                     &gt; FEATURES
-                  </Link>
+                  </SectionLink>
                 </li>
                 <li>
-                  <Link href="/#demo" className="hover:underline">
+                  <SectionLink href="/#demo" className="hover:underline">
                     &gt; DEMO VIDEO
-                  </Link>
+                  </SectionLink>
                 </li>
                 <li>
                   <Link href="/docs" className="rein-pink-text hover:underline">
