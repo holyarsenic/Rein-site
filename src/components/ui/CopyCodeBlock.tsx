@@ -23,11 +23,11 @@ export default function CopyCodeBlock({ label, command }: CopyCodeBlockProps) {
   };
 
   return (
-    <div className="chamfer-box min-w-0 bg-violet-600 p-0.5">
-      <div className="chamfer-box-inner bg-zinc-950 text-zinc-100">
-        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900 px-3.5 py-2 font-mono text-xs">
-          <span className="flex min-w-0 items-center gap-2 font-bold text-zinc-200">
-            <Terminal className="h-3.5 w-3.5 shrink-0 text-violet-400" />
+    <div className="chamfer-box rein-frame min-w-0 p-0.5">
+      <div className="chamfer-box-inner rein-surface-alt">
+        <div className="rein-surface rein-divider flex items-center justify-between gap-2 border-b px-3.5 py-2 font-mono text-xs">
+          <span className="rein-text flex min-w-0 items-center gap-2 font-bold">
+            <Terminal className="rein-pink-text h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{label}</span>
           </span>
 
@@ -36,9 +36,7 @@ export default function CopyCodeBlock({ label, command }: CopyCodeBlockProps) {
             onClick={handleCopy}
             whileTap={{ scale: 0.95 }}
             className={`chamfer-btn inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase transition-colors ${
-              copied
-                ? "bg-violet-600 text-white"
-                : "bg-zinc-800 text-zinc-100 hover:bg-violet-600"
+              copied ? "rein-pink-bg" : "rein-accent-bg"
             }`}
           >
             <AnimatePresence mode="wait">
@@ -72,8 +70,8 @@ export default function CopyCodeBlock({ label, command }: CopyCodeBlockProps) {
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto px-3.5 py-3 font-mono text-xs">
-          <span className="select-none font-bold text-violet-400">$</span>
-          <code className="whitespace-nowrap text-purple-100">{command}</code>
+          <span className="rein-pink-text select-none font-bold">$</span>
+          <code className="rein-text whitespace-nowrap">{command}</code>
         </div>
       </div>
     </div>

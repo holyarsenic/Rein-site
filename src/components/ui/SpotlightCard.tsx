@@ -39,13 +39,13 @@ export default function SpotlightCard({ children, className = "" }: SpotlightCar
       {/* Top Animated Accent Bar */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-1 origin-left scale-x-0 bg-violet-600 transition-transform duration-300 ease-out group-hover:scale-x-100"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-1 origin-left scale-x-0 rein-pink-bg transition-transform duration-300 ease-out group-hover:scale-x-100"
       />
 
       {/* Diagonal Shimmer Sweep on Hover */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-purple-50 transition-all duration-700 ease-out group-hover:left-full"
+        className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 rein-surface-alt transition-all duration-700 ease-out group-hover:left-full"
       />
 
       <div className="relative z-10">{children}</div>

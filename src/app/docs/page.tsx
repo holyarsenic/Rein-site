@@ -26,7 +26,7 @@ const DOC_SECTIONS = [
 
 export default function DocsPage() {
   return (
-    <div className="gaming-grid-bg flex min-h-screen flex-col text-zinc-900">
+    <div className="gaming-grid-bg rein-text flex min-h-screen flex-col overflow-x-clip">
       <ScrollProgress />
       <Navbar />
 
@@ -34,15 +34,15 @@ export default function DocsPage() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="chamfer-btn inline-block bg-zinc-900 p-0.5 transition hover:bg-violet-600"
+            className="chamfer-btn rein-frame-accent inline-block p-0.5 transition"
           >
-            <span className="chamfer-btn-inner inline-flex items-center gap-1.5 bg-white px-4 py-2 font-mono text-xs font-bold text-zinc-900 uppercase">
+            <span className="chamfer-btn-inner rein-surface rein-text inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase">
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>BACK TO HOME</span>
             </span>
           </Link>
 
-          <span className="inline-flex items-center gap-2 border border-zinc-300 bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-zinc-900">
+          <span className="rein-surface rein-divider rein-text inline-flex items-center gap-2 border px-3.5 py-1.5 font-mono text-xs font-bold">
             <img src="./aossie-logo.png" alt="AOSSIE" className="h-4 w-4 object-contain" />
             <span>OFFICIAL REIN DOCS • UNDER AOSSIE</span>
           </span>
@@ -51,32 +51,32 @@ export default function DocsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Sidebar Navigation */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-5">
-                <div className="mb-3 flex items-center gap-2 border-b-2 border-zinc-200 pb-2.5">
-                  <BookOpen className="h-4 w-4 text-violet-600" />
-                  <h2 className="font-mono text-xs font-bold tracking-wider text-zinc-950 uppercase">
+            <div className="sticky top-24 chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-5">
+                <div className="rein-divider mb-3 flex items-center gap-2 border-b-2 pb-2.5">
+                  <BookOpen className="rein-pink-text h-4 w-4" />
+                  <h2 className="rein-text font-mono text-xs font-bold tracking-wider uppercase">
                     DOCUMENTATION
                   </h2>
                 </div>
-                <nav className="space-y-1 font-mono text-xs font-bold text-zinc-700">
+                <nav className="rein-muted space-y-1 font-mono text-xs font-bold">
                   {DOC_SECTIONS.map((sec) => (
                     <a
                       key={sec.href}
                       href={sec.href}
-                      className="block px-3 py-2 transition hover:bg-violet-100 hover:text-violet-800"
+                      className="rein-nav-link block px-3 py-2 transition"
                     >
                       {sec.label}
                     </a>
                   ))}
                 </nav>
 
-                <div className="mt-5 border-t border-zinc-200 pt-4">
+                <div className="rein-divider mt-5 border-t pt-4">
                   <a
                     href={RELEASES_PAGE_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="chamfer-btn flex w-full items-center justify-center gap-2 bg-violet-600 px-4 py-2.5 font-mono text-xs font-bold text-white uppercase transition hover:bg-violet-700"
+                    className="chamfer-btn rein-pink-bg flex w-full items-center justify-center gap-2 px-4 py-2.5 font-mono text-xs font-bold uppercase transition"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>DOWNLOAD LATEST</span>
@@ -88,15 +88,15 @@ export default function DocsPage() {
 
           {/* Main Documentation Content */}
           <div className="space-y-6 lg:col-span-8">
-            <section className="chamfer-box bg-violet-600 p-0.5">
-              <div className="chamfer-box-inner bg-zinc-950 p-6 text-white sm:p-8">
-                <span className="font-mono text-xs font-bold text-violet-300">
+            <section className="chamfer-box rein-frame-accent p-0.5">
+              <div className="chamfer-box-inner rein-surface-alt rein-text p-6 sm:p-8">
+                <span className="rein-pink-text font-mono text-xs font-bold">
                   REIN DOCUMENTATION
                 </span>
-                <h1 className="font-display mt-2 text-3xl font-bold tracking-tight uppercase sm:text-4xl">
+                <h1 className="font-display rein-text mt-2 text-3xl font-bold tracking-tight uppercase sm:text-4xl">
                   Rein Setup &amp; User Guide
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                <p className="rein-muted mt-2 text-sm leading-relaxed">
                   Everything you need to install Rein on Windows or Linux, configure your local
                   firewall, and play PC games from any mobile or desktop browser.
                 </p>
@@ -104,47 +104,47 @@ export default function DocsPage() {
             </section>
 
             {/* 1. Prerequisites */}
-            <section id="prerequisites" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="prerequisites" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className="bg-violet-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     01
                   </span>
-                  <Terminal className="h-5 w-5 text-violet-600" />
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <Terminal className="rein-pink-text h-5 w-5" />
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     Prerequisites (GStreamer)
                   </h2>
                 </div>
-                <p className="text-sm leading-relaxed text-zinc-600">
-                  Rein uses <strong>GStreamer</strong> on the host PC to capture your screen and
+                <p className="rein-muted text-sm leading-relaxed">
+                  Rein uses <strong className="rein-text">GStreamer</strong> on the host PC to capture your screen and
                   game audio with ultra-low latency before streaming via WebRTC. Install GStreamer
                   once before launching Rein.
                 </p>
 
                 <div className="mt-4 space-y-3">
-                  <div className="border border-zinc-200 bg-purple-50 p-4">
+                  <div className="rein-surface-alt rein-divider border p-4">
                     <div className="mb-2">
                       <CopyCodeBlock
                         label="Windows (Winget)"
                         command="winget install GStreamer.GStreamer"
                       />
                     </div>
-                    <p className="text-xs text-zinc-600">
+                    <p className="rein-muted text-xs">
                       If installing manually from{" "}
                       <a
                         href="https://gstreamer.freedesktop.org/download/"
                         target="_blank"
                         rel="noreferrer"
-                        className="font-semibold text-violet-700 underline"
+                        className="rein-pink-text font-semibold underline"
                       >
                         gstreamer.freedesktop.org
                       </a>
-                      , pick the <strong>MSVC 64-bit Runtime</strong> and ensure{" "}
-                      <code className="bg-zinc-200 px-1">bin\</code> is in your system PATH.
+                      , pick the <strong className="rein-text">MSVC 64-bit Runtime</strong> and ensure{" "}
+                      <code className="rein-surface rein-accent-text px-1">bin\</code> is in your system PATH.
                     </p>
                   </div>
 
-                  <div className="border border-zinc-200 bg-purple-50 p-4">
+                  <div className="rein-surface-alt rein-divider border p-4">
                     <CopyCodeBlock
                       label="Ubuntu / Debian Linux"
                       command="sudo apt install gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly"
@@ -155,26 +155,26 @@ export default function DocsPage() {
             </section>
 
             {/* 2. Windows Setup */}
-            <section id="windows-install" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="windows-install" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className="bg-violet-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     02
                   </span>
-                  <Shield className="h-5 w-5 text-violet-600" />
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <Shield className="rein-pink-text h-5 w-5" />
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     Windows Installation &amp; Firewall
                   </h2>
                 </div>
-                <ol className="list-inside list-decimal space-y-2 text-sm text-zinc-700">
+                <ol className="rein-muted list-inside list-decimal space-y-2 text-sm">
                   <li>
-                    Download the latest <code className="bg-zinc-100 px-1">.exe</code> installer
+                    Download the latest <code className="rein-surface-alt rein-accent-text px-1">.exe</code> installer
                     from{" "}
                     <a
                       href={RELEASES_PAGE_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold text-violet-700 underline"
+                      className="rein-pink-text font-semibold underline"
                     >
                       GitHub Releases
                     </a>
@@ -183,8 +183,8 @@ export default function DocsPage() {
                   <li>Run the installer and open Rein from the Start Menu or Desktop.</li>
                   <li>
                     When Windows Defender Firewall prompts you, check{" "}
-                    <strong>Private networks</strong> (your home Wi-Fi) and click{" "}
-                    <strong>Allow access</strong>.
+                    <strong className="rein-text">Private networks</strong> (your home Wi-Fi) and click{" "}
+                    <strong className="rein-text">Allow access</strong>.
                   </li>
                   <li>
                     For virtual Xbox gamepad support in PC games, Rein includes ViGEmBus virtual
@@ -195,17 +195,17 @@ export default function DocsPage() {
             </section>
 
             {/* 3. Linux Setup */}
-            <section id="linux-install" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="linux-install" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className="bg-cyan-700 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     03
                   </span>
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     Linux Installation (.AppImage / .deb)
                   </h2>
                 </div>
-                <div className="space-y-3 text-sm text-zinc-700">
+                <div className="rein-muted space-y-3 text-sm">
                   <CopyCodeBlock
                     label="Option A: AppImage (Any Distro)"
                     command="chmod +x Rein-*.AppImage && ./Rein-*.AppImage"
@@ -214,27 +214,27 @@ export default function DocsPage() {
                     label="Option B: Debian / Ubuntu (.deb)"
                     command="sudo dpkg -i Rein-*.deb"
                   />
-                  <p className="text-xs text-zinc-600">
+                  <p className="rein-muted text-xs">
                     For virtual mouse, keyboard, and gamepad input on Linux, ensure your user has
-                    access to <code className="bg-zinc-100 px-1">/dev/uinput</code>.
+                    access to <code className="rein-surface-alt rein-accent-text px-1">/dev/uinput</code>.
                   </p>
                 </div>
               </div>
             </section>
 
             {/* 4. QR Pairing */}
-            <section id="pairing" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="pairing" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className="bg-violet-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     04
                   </span>
-                  <Wifi className="h-5 w-5 text-violet-600" />
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <Wifi className="rein-pink-text h-5 w-5" />
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     QR Pairing &amp; Local Connection
                   </h2>
                 </div>
-                <ol className="list-inside list-decimal space-y-2 text-sm text-zinc-700">
+                <ol className="rein-muted list-inside list-decimal space-y-2 text-sm">
                   <li>Make sure your PC and phone/tablet are on the same Wi-Fi network.</li>
                   <li>Launch Rein on your PC — a QR code and local URL appear automatically.</li>
                   <li>
@@ -249,28 +249,28 @@ export default function DocsPage() {
             </section>
 
             {/* 5. Gaming & Input Modes */}
-            <section id="controls" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="controls" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-4 flex items-center gap-2.5">
-                  <span className="bg-violet-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     05
                   </span>
-                  <Gamepad2 className="h-5 w-5 text-violet-600" />
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <Gamepad2 className="rein-pink-text h-5 w-5" />
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     Gaming &amp; Input Modes
                   </h2>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="border border-zinc-200 bg-purple-50 p-4">
-                    <h3 className="text-sm font-bold text-zinc-950">Virtual Gamepad</h3>
-                    <p className="mt-1 text-xs text-zinc-600">
+                  <div className="rein-surface-alt rein-divider border p-4">
+                    <h3 className="rein-text text-sm font-bold">Virtual Gamepad</h3>
+                    <p className="rein-muted mt-1 text-xs">
                       Dual analog sticks, ABXY, D-pad, LB/RB, LT/RT triggers, and Start/Select for
                       PC controller games.
                     </p>
                   </div>
-                  <div className="border border-zinc-200 bg-purple-50 p-4">
-                    <h3 className="text-sm font-bold text-zinc-950">Trackpad &amp; Keyboard</h3>
-                    <p className="mt-1 text-xs text-zinc-600">
+                  <div className="rein-surface-alt rein-divider border p-4">
+                    <h3 className="rein-text text-sm font-bold">Trackpad &amp; Keyboard</h3>
+                    <p className="rein-muted mt-1 text-xs">
                       One-finger tap (left click), two-finger tap (right click), two-finger scroll,
                       pinch-to-zoom, and glide keyboard input.
                     </p>
@@ -280,29 +280,29 @@ export default function DocsPage() {
             </section>
 
             {/* 6. Troubleshooting */}
-            <section id="troubleshooting" className="chamfer-box bg-zinc-900 p-0.5">
-              <div className="chamfer-box-inner bg-white p-6">
+            <section id="troubleshooting" className="chamfer-box rein-frame p-0.5">
+              <div className="chamfer-box-inner rein-surface p-6">
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className="bg-zinc-900 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
                     06
                   </span>
-                  <h2 className="font-display text-xl font-bold text-zinc-950 uppercase">
+                  <h2 className="font-display rein-text text-xl font-bold uppercase">
                     Troubleshooting
                   </h2>
                 </div>
-                <div className="space-y-3 text-sm text-zinc-700">
+                <div className="rein-muted space-y-3 text-sm">
                   <div>
-                    <h3 className="font-bold text-zinc-950">Phone cannot reach the QR URL</h3>
-                    <p className="text-xs text-zinc-600">
+                    <h3 className="rein-text font-bold">Phone cannot reach the QR URL</h3>
+                    <p className="text-xs">
                       Ensure both devices are on the same Wi-Fi (disable guest/AP isolation) and
                       allow Rein / port 3000 through your PC firewall.
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-bold text-zinc-950">Black screen or no video stream</h3>
-                    <p className="text-xs text-zinc-600">
+                    <h3 className="rein-text font-bold">Black screen or no video stream</h3>
+                    <p className="text-xs">
                       Verify GStreamer is installed and{" "}
-                      <code className="bg-zinc-100 px-1">gst-launch-1.0</code> works in your
+                      <code className="rein-surface-alt rein-accent-text px-1">gst-launch-1.0</code> works in your
                       terminal PATH.
                     </p>
                   </div>
@@ -311,9 +311,9 @@ export default function DocsPage() {
                       href={`${REPO_URL}/issues`}
                       target="_blank"
                       rel="noreferrer"
-                      className="chamfer-btn inline-block bg-zinc-900 p-0.5 transition hover:bg-violet-600"
+                      className="chamfer-btn rein-frame-accent inline-block p-0.5 transition"
                     >
-                      <span className="chamfer-btn-inner inline-flex items-center gap-1.5 bg-purple-100 px-4 py-2 font-mono text-xs font-bold text-zinc-950 uppercase">
+                      <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase">
                         <span>STILL STUCK? OPEN AN ISSUE</span>
                         <ExternalLink className="h-3.5 w-3.5" />
                       </span>

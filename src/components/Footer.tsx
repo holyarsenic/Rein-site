@@ -5,51 +5,53 @@ import { AOSSIE_URL, DISCORD_URL, REPO_URL } from "@/lib/releases";
 export default function Footer() {
   return (
     <footer className="mx-auto mb-10 w-full max-w-6xl px-4 sm:px-6">
-      <div className="chamfer-box bg-zinc-900 p-0.5">
-        <div className="chamfer-box-inner bg-white p-8 text-zinc-800">
+      <div className="chamfer-box rein-frame p-0.5">
+        <div className="chamfer-box-inner rein-surface p-8">
           <div className="grid gap-10 md:grid-cols-4">
             <div className="md:col-span-2">
               <div className="flex items-center gap-3">
                 <img src="./app_icon/Icon.svg" alt="Rein" className="h-8 w-8" />
-                <div className="h-6 w-px bg-zinc-300" />
-                <img src="./aossie-logo.png" alt="AOSSIE" className="h-8 w-8 object-contain" />
+                <div className="rein-divider h-6 w-px border-l" />
+                <div className="rounded bg-white p-1">
+                  <img src="./aossie-logo.png" alt="AOSSIE" className="h-6 w-6 object-contain" />
+                </div>
                 <div>
-                  <span className="font-display text-base font-bold tracking-wide text-zinc-950 uppercase">
+                  <span className="font-display rein-text text-base font-bold tracking-wide uppercase">
                     REIN
                   </span>
-                  <p className="font-mono text-xs font-semibold text-violet-700">
+                  <p className="font-mono text-xs font-semibold rein-pink-text">
                     OPEN SOURCE PROJECT UNDER AOSSIE
                   </p>
                 </div>
               </div>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600">
+              <p className="rein-muted mt-3 max-w-sm text-sm leading-relaxed">
                 Turn your phone, tablet, or laptop into a wireless gamepad, trackpad, keyboard, and
                 low-latency screen mirror over local Wi-Fi.
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono text-xs font-bold tracking-wider text-zinc-950 uppercase">
+              <h3 className="font-mono text-xs font-bold tracking-wider rein-text uppercase">
                 EXPLORE
               </h3>
-              <ul className="mt-3 space-y-2 font-mono text-xs font-semibold text-zinc-600">
+              <ul className="rein-muted mt-3 space-y-2.5 font-mono text-xs font-semibold">
                 <li>
-                  <Link href="/#downloads" className="hover:text-violet-700">
+                  <Link href="/#downloads" className="hover:underline">
                     &gt; DOWNLOAD REIN
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#features" className="hover:text-violet-700">
+                  <Link href="/#features" className="hover:underline">
                     &gt; FEATURES
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#demo" className="hover:text-violet-700">
+                  <Link href="/#demo" className="hover:underline">
                     &gt; DEMO VIDEO
                   </Link>
                 </li>
                 <li>
-                  <Link href="/docs" className="text-violet-700 hover:underline">
+                  <Link href="/docs" className="rein-pink-text hover:underline">
                     &gt; DOCUMENTATION
                   </Link>
                 </li>
@@ -57,16 +59,16 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-mono text-xs font-bold tracking-wider text-zinc-950 uppercase">
+              <h3 className="font-mono text-xs font-bold tracking-wider rein-text uppercase">
                 COMMUNITY
               </h3>
-              <ul className="mt-3 space-y-2 font-mono text-xs font-semibold text-zinc-600">
+              <ul className="rein-muted mt-3 space-y-2.5 font-mono text-xs font-semibold">
                 <li>
                   <a
                     href={DISCORD_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-violet-700"
+                    className="inline-flex items-center gap-1.5 hover:underline"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>AOSSIE DISCORD</span>
@@ -77,7 +79,7 @@ export default function Footer() {
                     href={REPO_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-violet-700"
+                    className="inline-flex items-center gap-1.5 hover:underline"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GITHUB REPO</span>
@@ -88,7 +90,7 @@ export default function Footer() {
                     href={`${REPO_URL}/issues`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-violet-700"
+                    className="inline-flex items-center gap-1 hover:underline"
                   >
                     <span>REPORT ISSUE</span>
                     <ExternalLink className="h-3 w-3" />
@@ -99,7 +101,7 @@ export default function Footer() {
                     href={AOSSIE_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-violet-700"
+                    className="inline-flex items-center gap-1 hover:underline"
                   >
                     <span>AOSSIE.ORG</span>
                     <ExternalLink className="h-3 w-3" />
@@ -109,7 +111,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-zinc-200 pt-5 font-mono text-xs text-zinc-500 sm:flex-row">
+          <div className="rein-divider rein-muted mt-8 flex flex-col items-center justify-between gap-2 border-t pt-5 font-mono text-xs sm:flex-row">
             <span>REIN • BUILT UNDER AOSSIE</span>
             <span>WINDOWS &amp; LINUX HOSTS • BROWSER CLIENT</span>
           </div>

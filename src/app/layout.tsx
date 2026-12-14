@@ -29,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body className="bg-purple-50 font-sans text-zinc-900 antialiased selection:bg-violet-200 selection:text-zinc-950">
+    <html lang="en" data-theme="dracula" className={`${displayFont.variable} ${bodyFont.variable}`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>
