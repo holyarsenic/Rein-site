@@ -89,3 +89,9 @@ body {
 section[id] {
   scroll-margin-top: 6rem;
 }
+
+/* Docs sidebar: thin scrollbar when it is taller than the screen */
+.docs-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #a78bfa transparent;
+}

@@ -4,6 +4,7 @@ import {
   Download,
   ExternalLink,
   Gamepad2,
+  LifeBuoy,
   type LucideIcon,
   Monitor,
   QrCode,
@@ -18,7 +19,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import CopyCodeBlock from "@/components/ui/CopyCodeBlock";
-import { RELEASES_PAGE_URL, REPO_URL } from "@/lib/releases";
+import { DISCORD_URL, RELEASES_PAGE_URL, REPO_URL } from "@/lib/releases";
 
 const WIKI_URL = `${REPO_URL}/wiki`;
 const VIGEMBUS_URL = "https://github.com/nefarius/ViGEmBus/releases";
@@ -145,7 +146,8 @@ export default function DocsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Sidebar Navigation */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 chamfer-box bg-zinc-900 p-0.5">
+            <div className="docs-sidebar sticky top-24 space-y-4 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
+            <div className="chamfer-box bg-zinc-900 p-0.5">
               <div className="chamfer-box-inner bg-white p-5">
                 <div className="mb-3 flex items-center gap-2 border-b-2 border-zinc-200 pb-2.5">
                   <BookOpen className="h-4 w-4 text-violet-600" />
@@ -158,14 +160,14 @@ export default function DocsPage() {
                     <a
                       key={sec.href}
                       href={sec.href}
-                      className="block px-3 py-2 transition hover:bg-violet-100 hover:text-violet-800"
+                      className="block px-3 py-1 transition hover:bg-violet-100 hover:text-violet-800"
                     >
                       {sec.label}
                     </a>
                   ))}
                 </nav>
 
-                <div className="mt-5 space-y-2 border-t border-zinc-200 pt-4">
+                <div className="mt-4 border-t border-zinc-200 pt-4">
                   <a
                     href={RELEASES_PAGE_URL}
                     target="_blank"
@@ -175,17 +177,64 @@ export default function DocsPage() {
                     <Download className="h-3.5 w-3.5" />
                     <span>DOWNLOAD LATEST</span>
                   </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick reference — fills the sidebar column on desktop */}
+            <div className="hidden chamfer-box bg-violet-600 p-0.5 lg:block">
+              <div className="chamfer-box-inner bg-zinc-950 p-5 text-white">
+                <div className="mb-3 flex items-center gap-2 border-b border-zinc-800 pb-2.5">
+                  <LifeBuoy className="h-4 w-4 text-violet-400" />
+                  <h2 className="font-mono text-xs font-bold tracking-wider uppercase">
+                    QUICK REFERENCE
+                  </h2>
+                </div>
+                <dl className="space-y-2 font-mono text-xs">
+                  <div>
+                    <dt className="font-bold text-violet-300">PAIRING (QR CODE)</dt>
+                    <dd className="text-zinc-300">localhost:3000/settings</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-violet-300">OPEN PORTS</dt>
+                    <dd className="text-zinc-300">3000/TCP · 4000–4050/UDP</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-violet-300">DIAGNOSTICS</dt>
+                    <dd className="text-zinc-300">localhost:3000/debug</dd>
+                  </div>
+                </dl>
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-zinc-800 pt-3 font-mono text-xs font-bold uppercase">
                   <a
                     href={WIKI_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex w-full items-center justify-center gap-2 border border-zinc-900 px-4 py-2 font-mono text-xs font-bold text-zinc-900 uppercase transition hover:bg-purple-100"
+                    className="inline-flex items-center justify-center gap-1.5 border border-zinc-700 px-2 py-2 transition hover:border-violet-400 hover:text-violet-300"
                   >
-                    <span>ARCHITECTURE WIKI</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    WIKI
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={DISCORD_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 border border-zinc-700 px-2 py-2 transition hover:border-violet-400 hover:text-violet-300"
+                  >
+                    DISCORD
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={`${REPO_URL}/issues`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 border border-zinc-700 px-2 py-2 transition hover:border-violet-400 hover:text-violet-300"
+                  >
+                    ISSUES
+                    <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               </div>
+            </div>
             </div>
           </aside>
 
