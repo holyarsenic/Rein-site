@@ -15,6 +15,7 @@ import {
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SectionLink from "@/components/ui/SectionLink";
 import { REPO_URL } from "@/lib/releases";
@@ -39,6 +40,11 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close the mobile menu with Escape or when the screen grows to desktop width
   useEffect(() => {
@@ -171,39 +177,6 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
             </div>
           </div>
 
-          {/* Mobile menu: opens as a row inside the navbar so the chamfer clip doesn't cut it */}
-          <AnimatePresence initial={false}>
-            {menuOpen && (
-              <motion.nav
-                id="mobile-nav"
-                key="mobile-nav"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="w-full overflow-hidden lg:hidden"
-              >
-                <ul className="rein-divider mt-2.5 grid grid-cols-2 gap-1.5 border-t pt-3 pb-1 font-mono text-xs font-bold">
-                  {NAV_ITEMS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <li key={item.label}>
-                        <SectionLink
-                          href={item.href}
-                          onBeforeNavigate={() => setMenuOpen(false)}
-                          className="rein-surface-alt rein-divider rein-text flex items-center gap-2 border px-3 py-2.5 uppercase"
-                        >
-                          <Icon className="rein-accent-text h-3.5 w-3.5" />
-                          {item.label}
-                        </SectionLink>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </motion.nav>
-            )}
-          </AnimatePresence>
-
           {/* Live Scroll Progress Underline */}
           <motion.span
             aria-hidden="true"
@@ -212,6 +185,53 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
           />
         </div>
       </div>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {menuOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-40 lg:hidden"
+                  aria-hidden="true"
+                  onClick={() => setMenuOpen(false)}
+                />
+                <motion.nav
+                  id="mobile-nav"
+                  key="mobile-nav"
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                  className="fixed inset-x-4 top-20 z-50 mx-auto max-w-6xl drop-shadow-2xl lg:hidden"
+                >
+                  <div className="chamfer-box rein-frame-accent p-0.5">
+                    <div className="chamfer-box-inner rein-surface p-4">
+                      <ul className="grid grid-cols-2 gap-2 font-mono text-xs font-bold">
+                        {NAV_ITEMS.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <li key={item.label}>
+                              <SectionLink
+                                href={item.href}
+                                onBeforeNavigate={() => setMenuOpen(false)}
+                                className="rein-surface-alt rein-divider rein-text flex items-center gap-2 border px-3 py-2.5 uppercase"
+                              >
+                                <Icon className="rein-pink-text h-3.5 w-3.5" />
+                                {item.label}
+                              </SectionLink>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.nav>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </motion.header>
   );
 }
