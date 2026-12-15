@@ -131,7 +131,8 @@ function StoreCard({
  * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
  * Leave empty to show the "coming soon" placeholder.
  */
-const DEMO_VIDEO_SRC = "./demo.mp4";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const DEMO_VIDEO_SRC = `${BASE_PATH}/demo.mp4`;
 const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
 
 const SHOWCASE_FEATURES = [
@@ -283,7 +284,7 @@ const HERO_PREVIEWS = [
   {
     id: "overview",
     tab: "OVERVIEW",
-    image: "./marketing/rein/overview.webp",
+    image: `${BASE_PATH}/marketing/rein/overview.webp`,
     alt: "Rein mirrors the same Windows desktop in its laptop and phone browser interfaces.",
     summary:
       "Rein turns your phone or tablet into a wireless PC controller and screen mirror over your home Wi-Fi.",
@@ -296,7 +297,7 @@ const HERO_PREVIEWS = [
   {
     id: "host",
     tab: "1. HOST",
-    image: "./marketing/rein/host.webp",
+    image: `${BASE_PATH}/marketing/rein/host.webp`,
     alt: "Rein Settings on a laptop with the Connect Mobile panel and a sample QR code.",
     summary:
       "Step 1: Open Rein on your Windows or Linux PC. Your desktop generates a private QR code and link.",
@@ -309,7 +310,7 @@ const HERO_PREVIEWS = [
   {
     id: "pair",
     tab: "2. PAIR",
-    image: "./marketing/rein/pair.webp",
+    image: `${BASE_PATH}/marketing/rein/pair.webp`,
     alt: "Rein's pairing screen on the laptop beside the connected Trackpad and screen mirror on the phone.",
     summary:
       "Step 2: Scan the QR code with your phone camera to control your PC or play games in the browser.",
@@ -557,7 +558,7 @@ export default function LandingPage() {
 
                 <TiltFrame>
                   <div className="rein-divider overflow-hidden border bg-zinc-950 shadow-lg">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence initial={false} mode="wait">
                       <motion.img
                         key={currentHeroPreview.id}
                         src={currentHeroPreview.image}
@@ -889,7 +890,10 @@ export default function LandingPage() {
                   />
                 </div>
               ) : (
-                <DemoVideoPlayer src={DEMO_VIDEO_SRC} poster="./marketing/rein/overview.webp" />
+                <DemoVideoPlayer
+                  src={DEMO_VIDEO_SRC}
+                  poster={`${BASE_PATH}/marketing/rein/overview.webp`}
+                />
               )
             ) : (
               <div className="rein-divider rein-surface-alt overflow-hidden border-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface DemoVideoPlayerProps {
   src: string;
@@ -25,6 +25,14 @@ export default function DemoVideoPlayer({ src, poster }: DemoVideoPlayerProps) {
   const [volume, setVolume] = useState(0.8);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      setDuration(video.duration);
+    }
+  }, [src]);
 
   const handleMouseEnter = () => {
     const video = videoRef.current;
@@ -116,10 +124,30 @@ export default function DemoVideoPlayer({ src, poster }: DemoVideoPlayerProps) {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onTimeUpdate={() => {
-            if (videoRef.current) setCurrentTime(videoRef.current.currentTime);
+            const v = videoRef.current;
+            if (!v) return;
+            setCurrentTime(v.currentTime);
+            if (Number.isFinite(v.duration) && v.duration > 0 && v.duration !== duration) {
+              setDuration(v.duration);
+            }
           }}
           onLoadedMetadata={() => {
-            if (videoRef.current) setDuration(videoRef.current.duration);
+            const v = videoRef.current;
+            if (v && Number.isFinite(v.duration) && v.duration > 0) {
+              setDuration(v.duration);
+            }
+          }}
+          onDurationChange={() => {
+            const v = videoRef.current;
+            if (v && Number.isFinite(v.duration) && v.duration > 0) {
+              setDuration(v.duration);
+            }
+          }}
+          onCanPlay={() => {
+            const v = videoRef.current;
+            if (v && Number.isFinite(v.duration) && v.duration > 0 && duration === 0) {
+              setDuration(v.duration);
+            }
           }}
           className="h-full w-full cursor-pointer object-cover"
         />
@@ -178,12 +206,13 @@ export default function DemoVideoPlayer({ src, poster }: DemoVideoPlayerProps) {
             if (e.key === "ArrowRight") videoRef.current.currentTime += 5;
             if (e.key === "ArrowLeft") videoRef.current.currentTime -= 5;
           }}
-          className="rein-surface-alt rein-divider relative h-3 min-w-24 flex-1 cursor-pointer overflow-hidden border"
+          className="rein-inset rein-divider relative flex h-3.5 min-w-32 flex-1 cursor-pointer items-center overflow-hidden border"
         >
           <div
             style={{ width: `${progressPct}%` }}
             className="rein-accent-bg h-full transition-all duration-100"
           />
+          <span className="rein-pink-bg h-full w-1.5 shrink-0" />
         </div>
 
         <span className="rein-muted shrink-0 font-bold">
