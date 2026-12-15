@@ -412,20 +412,14 @@ export default function LandingPage() {
               </div>
 
               <div className="relative z-10">
-                <div className="rein-divider mb-5 flex flex-wrap items-center justify-between gap-2 border-b-2 pb-4">
-                  <div className="flex items-center gap-2.5">
+                <div className="rein-divider mb-4 flex flex-wrap items-center justify-between gap-2 border-b-2 pb-3 sm:mb-5 sm:pb-4">
+                  <div className="hidden items-center gap-2.5 sm:flex">
                     <span className="rein-surface-alt rein-divider inline-flex h-9 w-9 items-center justify-center border p-1.5">
                       <img src={`${BASE_PATH}/app_icon/Icon.svg`} alt="" className="h-5 w-5" />
                     </span>
                     <span className="rein-accent-text font-mono text-xs font-bold tracking-wider">
                       WIRELESS PC HOST
                     </span>
-                    {release?.version && (
-                      <span className="rein-tertiary-bg inline-flex items-center gap-1 px-2 py-0.5 font-mono text-xs font-bold">
-                        <Gamepad2 className="h-3 w-3" />
-                        {release.version}
-                      </span>
-                    )}
                   </div>
                   <motion.a
                     href="https://aossie.org"
@@ -458,7 +452,7 @@ export default function LandingPage() {
                   </motion.a>
                 </div>
 
-                <h1 className="font-display rein-text text-4xl leading-tight font-bold tracking-tight uppercase sm:text-5xl">
+                <h1 className="font-display rein-text text-3xl leading-tight font-bold tracking-tight uppercase sm:text-5xl">
                   REIN{" "}
                   <span className="rein-pink-text block">
                     <FlipWords
@@ -473,12 +467,12 @@ export default function LandingPage() {
                 </h1>
 
                 <p className="rein-muted mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-                  Turn your phone, tablet, or second laptop into a wireless PC controller,
-                  trackpad, keyboard, and 120 FPS screen mirror over local Wi-Fi — right in Chrome
-                  or Safari, with zero phone app to install.
+                  Turn your phone, tablet, or laptop into a wireless PC controller, trackpad,
+                  keyboard, and 120 FPS screen mirror over local Wi-Fi. Scan the QR code and run it
+                  straight in Chrome or Safari with no phone app required.
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-2.5 font-mono text-xs sm:grid-cols-4">
+                <div className="mt-6 hidden grid-cols-2 gap-2.5 font-mono text-xs sm:grid sm:grid-cols-4">
                   <div className="rein-surface-alt rein-divider border px-3 py-2">
                     <p className="rein-accent-text font-bold">WIN / LINUX</p>
                     <p className="rein-muted">Host App</p>
@@ -498,22 +492,29 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="relative z-10 mt-7 flex flex-wrap items-center gap-3">
-                <motion.a
-                  href="#downloads"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ y: 1 }}
-                  className="chamfer-btn rein-pink-bg inline-flex items-center gap-2 px-6 py-3 font-mono text-xs font-bold tracking-wide uppercase transition"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>DOWNLOAD HOST ▸</span>
-                </motion.a>
+              <div className="relative z-10 mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <div className="relative w-full sm:w-auto">
+                  {release?.version && (
+                    <span className="rein-tertiary-bg pointer-events-none absolute -top-2.5 -left-1.5 z-20 -rotate-6 px-2 py-0.5 font-mono text-xs font-bold shadow-md sm:-top-3 sm:-left-2">
+                      {release.version}
+                    </span>
+                  )}
+                  <motion.a
+                    href="#downloads"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ y: 1 }}
+                    className="chamfer-btn rein-pink-bg inline-flex w-full items-center justify-center gap-2 px-6 py-3 font-mono text-xs font-bold tracking-wide uppercase transition sm:w-auto"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>DOWNLOAD HOST ▸</span>
+                  </motion.a>
+                </div>
 
                 <Link
                   href="/docs"
-                  className="chamfer-btn rein-frame-accent inline-block p-0.5 transition"
+                  className="chamfer-btn rein-frame-accent block w-full p-0.5 transition sm:inline-block sm:w-auto"
                 >
-                  <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-bold tracking-wide uppercase transition">
+                  <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex w-full items-center justify-center gap-2 px-5 py-2.5 font-mono text-xs font-bold tracking-wide uppercase transition sm:w-auto">
                     <BookOpen className="rein-accent-text h-4 w-4" />
                     <span>SETUP DOCS</span>
                   </span>
