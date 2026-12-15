@@ -44,7 +44,7 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setMenuOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -71,100 +71,104 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
           scrolled ? "rein-frame-accent" : "rein-frame"
         }`}
       >
-        <div className="chamfer-box-inner rein-surface relative flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
-          {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <motion.img
-              src="./app_icon/Icon.svg"
-              alt="Rein"
-              animate={{ rotate: scrolled ? -8 : 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              className="h-7 w-7"
-            />
-            <span className="font-display rein-text text-lg font-bold tracking-wider uppercase">
-              REIN
-            </span>
-          </Link>
-
-          {/* Animated Sliding-Pill Nav Links */}
-          <nav
-            onMouseLeave={() => setHovered(null)}
-            className="rein-surface-alt rein-divider hidden items-center gap-1 border p-1 font-mono text-xs font-bold md:flex"
-          >
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isHovered = hovered === item.label;
-              return (
-                <SectionLink
-                  key={item.label}
-                  href={item.href}
-                  onMouseEnter={() => setHovered(item.label)}
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 uppercase transition-colors ${
-                    isHovered ? "rein-on-accent" : "rein-text"
-                  }`}
-                >
-                  {isHovered && (
-                    <motion.span
-                      layoutId="navbar-hover-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="rein-accent-bg absolute inset-0"
-                    />
-                  )}
-                  <Icon
-                    className={`relative z-10 h-3.5 w-3.5 ${
-                      isHovered ? "text-current" : "rein-muted"
-                    }`}
-                  />
-                  <span className="relative z-10">{item.label}</span>
-                </SectionLink>
-              );
-            })}
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2 font-mono text-xs font-bold">
-            <ThemeSwitcher />
-
-            <motion.a
-              href={REPO_URL}
-              target="_blank"
-              rel="noreferrer"
-              whileHover={{ y: -1 }}
-              whileTap={{ y: 1 }}
-              className="chamfer-btn rein-frame inline-block p-0.5 transition-colors"
-            >
-              <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex items-center gap-1.5 px-3 py-1.5 uppercase">
-                <Github className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">GITHUB</span>
-                {typeof stars === "number" && stars > 0 && (
-                  <span className="rein-accent-bg inline-flex items-center gap-1 px-1.5 py-0.5">
-                    <Star className="h-3 w-3 fill-current" />
-                    {stars}
-                  </span>
-                )}
+        <div className="chamfer-box-inner rein-surface relative px-5 py-2.5 sm:px-7">
+          <div className="flex items-center justify-between gap-2">
+            {/* Brand */}
+            <Link href="/" className="flex shrink-0 items-center gap-2">
+              <motion.img
+                src="./app_icon/Icon.svg"
+                alt="Rein"
+                animate={{ rotate: scrolled ? -8 : 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                className="h-7 w-7"
+              />
+              <span className="font-display rein-text text-lg font-bold tracking-wider uppercase">
+                REIN
               </span>
-            </motion.a>
+            </Link>
 
-            <motion.a
-              href={downloadHref}
-              whileHover={{ y: -1 }}
-              whileTap={{ y: 1 }}
-              className="chamfer-btn rein-accent-bg inline-flex items-center gap-1.5 px-4 py-2 uppercase transition-colors"
+            {/* Animated Sliding-Pill Nav Links */}
+            <nav
+              onMouseLeave={() => setHovered(null)}
+              className="rein-surface-alt rein-divider hidden items-center gap-1 border p-1 font-mono text-xs font-bold lg:flex"
             >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">DOWNLOAD</span>
-            </motion.a>
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isHovered = hovered === item.label;
+                return (
+                  <SectionLink
+                    key={item.label}
+                    href={item.href}
+                    onMouseEnter={() => setHovered(item.label)}
+                    className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 uppercase transition-colors ${
+                      isHovered ? "rein-on-accent" : "rein-text"
+                    }`}
+                  >
+                    {isHovered && (
+                      <motion.span
+                        layoutId="navbar-hover-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="rein-accent-bg absolute inset-0"
+                      />
+                    )}
+                    <Icon
+                      className={`relative z-10 h-3.5 w-3.5 ${
+                        isHovered ? "text-current" : "rein-muted"
+                      }`}
+                    />
+                    <span className="relative z-10">{item.label}</span>
+                  </SectionLink>
+                );
+              })}
+            </nav>
 
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="rein-surface-alt rein-divider rein-text inline-flex h-8 w-8 items-center justify-center border md:hidden"
-            >
-              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+            {/* Actions */}
+            <div className="flex shrink-0 items-center gap-1.5 font-mono text-xs font-bold sm:gap-2">
+              <ThemeSwitcher />
+
+              <motion.a
+                href={REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                whileHover={{ y: -1 }}
+                whileTap={{ y: 1 }}
+                className="chamfer-btn rein-frame inline-block p-0.5 transition-colors"
+                aria-label="GitHub repository"
+              >
+                <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex items-center gap-1.5 px-2.5 py-1.5 uppercase sm:px-3">
+                  <Github className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">GITHUB</span>
+                  {typeof stars === "number" && stars > 0 && (
+                    <span className="rein-accent-bg hidden items-center gap-1 px-1.5 py-0.5 sm:inline-flex">
+                      <Star className="h-3 w-3 fill-current" />
+                      {stars}
+                    </span>
+                  )}
+                </span>
+              </motion.a>
+
+              <motion.a
+                href={downloadHref}
+                whileHover={{ y: -1 }}
+                whileTap={{ y: 1 }}
+                className="chamfer-btn rein-accent-bg inline-flex items-center gap-1.5 px-3 py-2 uppercase transition-colors sm:px-4"
+                aria-label="Download Rein"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">DOWNLOAD</span>
+              </motion.a>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className="rein-surface-alt rein-divider rein-text inline-flex h-8 w-8 items-center justify-center border lg:hidden"
+              >
+                {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           {/* Mobile menu: opens as a row inside the navbar so the chamfer clip doesn't cut it */}
@@ -177,9 +181,9 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="w-full overflow-hidden md:hidden"
+                className="w-full overflow-hidden lg:hidden"
               >
-                <ul className="rein-divider grid grid-cols-2 gap-1.5 border-t pt-3 pb-1 font-mono text-xs font-bold">
+                <ul className="rein-divider mt-2.5 grid grid-cols-2 gap-1.5 border-t pt-3 pb-1 font-mono text-xs font-bold">
                   {NAV_ITEMS.map((item) => {
                     const Icon = item.icon;
                     return (

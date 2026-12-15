@@ -13,6 +13,7 @@ import {
   Wifi,
   Wrench,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
@@ -20,6 +21,29 @@ import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import CopyCodeBlock from "@/components/ui/CopyCodeBlock";
 import { DISCORD_URL, RELEASES_PAGE_URL, REPO_URL } from "@/lib/releases";
+
+export const metadata: Metadata = {
+  title: "Rein Docs - Setup, GStreamer, Firewall & QR Pairing Guide | AOSSIE",
+  description:
+    "Step-by-step setup documentation for Rein on Windows and Linux: GStreamer 1.0 prerequisites, ViGEmBus, /dev/uinput, firewall ports (3000/TCP and 4000-4050/UDP), QR pairing, and troubleshooting.",
+  keywords: [
+    "Rein docs",
+    "Rein setup guide",
+    "GStreamer 1.0 Windows Linux",
+    "ViGEmBus setup",
+    "uinput permissions Linux",
+    "Rein firewall ports 3000 4000",
+    "Rein QR pairing",
+    "AOSSIE Rein documentation",
+  ],
+  openGraph: {
+    title: "Rein Docs - Setup, GStreamer, Firewall & QR Pairing Guide",
+    description:
+      "Install Rein on Windows or Linux, configure GStreamer and firewall ports, and connect any mobile or desktop browser over local Wi-Fi.",
+    type: "website",
+    siteName: "Rein by AOSSIE",
+  },
+};
 
 const WIKI_URL = `${REPO_URL}/wiki`;
 const VIGEMBUS_URL = "https://github.com/nefarius/ViGEmBus/releases";
@@ -61,8 +85,8 @@ const NIXOS_FIREWALL = `networking.firewall = {
   ];
 };`;
 
-const linkClass = "rein-pink-text font-semibold underline";
-const codeClass = "rein-surface-alt rein-accent-text px-1";
+const linkClass = "rein-pink-text font-semibold underline break-words";
+const codeClass = "rein-surface-alt rein-accent-text px-1 break-all";
 
 function DocSection({
   id,
@@ -78,16 +102,18 @@ function DocSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 chamfer-box rein-frame p-0.5">
-      <div className="chamfer-box-inner rein-surface p-6">
-        <div className="mb-3 flex items-center gap-2.5">
+    <section id={id} className="scroll-mt-24 chamfer-box rein-frame min-w-0 p-0.5">
+      <div className="chamfer-box-inner rein-surface p-4 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-2.5">
           <span className="rein-accent-bg px-2 py-0.5 font-mono text-xs font-bold">
             {number}
           </span>
-          <Icon className="rein-pink-text h-5 w-5" />
-          <h2 className="font-display rein-text text-xl font-bold uppercase">{title}</h2>
+          <Icon className="rein-pink-text h-5 w-5 shrink-0" />
+          <h2 className="font-display rein-text text-lg font-bold uppercase sm:text-xl">
+            {title}
+          </h2>
         </div>
-        <div className="rein-muted space-y-3 text-sm leading-relaxed">{children}</div>
+        <div className="rein-muted min-w-0 space-y-3 text-sm leading-relaxed">{children}</div>
       </div>
     </section>
   );
@@ -148,7 +174,7 @@ export default function DocsPage() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Sidebar Navigation */}
-          <aside className="lg:col-span-4">
+          <aside className="min-w-0 lg:col-span-4">
             <div className="sticky top-24 space-y-4">
               <div className="chamfer-box rein-frame p-0.5">
                 <div className="chamfer-box-inner rein-surface p-5">
@@ -242,9 +268,9 @@ export default function DocsPage() {
           </aside>
 
           {/* Main Documentation Content */}
-          <div className="space-y-6 lg:col-span-8">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
             <section className="chamfer-box rein-frame-accent p-0.5">
-              <div className="chamfer-box-inner rein-surface-alt rein-text p-6 sm:p-8">
+              <div className="chamfer-box-inner rein-surface-alt rein-text p-5 sm:p-8">
                 <span className="rein-pink-text font-mono text-xs font-bold">
                   REIN DOCUMENTATION
                 </span>

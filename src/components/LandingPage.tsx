@@ -33,6 +33,7 @@ import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import CopyCodeBlock from "@/components/ui/CopyCodeBlock";
 import CountUp from "@/components/ui/CountUp";
+import DemoVideoPlayer from "@/components/ui/DemoVideoPlayer";
 import FlipWords from "@/components/ui/FlipWords";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import TiltFrame from "@/components/ui/TiltFrame";
@@ -282,8 +283,8 @@ const HERO_PREVIEWS = [
   {
     id: "overview",
     tab: "OVERVIEW",
-    image: "./marketing/rein-anime-hero.jpg",
-    alt: "Gamer using Rein on a smartphone paired wirelessly to a laptop via QR code",
+    image: "./marketing/rein/overview.webp",
+    alt: "Rein mirrors the same Windows desktop in its laptop and phone browser interfaces.",
     summary:
       "Rein turns your phone or tablet into a wireless PC controller and screen mirror over your home Wi-Fi.",
     rows: [
@@ -295,8 +296,8 @@ const HERO_PREVIEWS = [
   {
     id: "host",
     tab: "1. HOST",
-    image: "./marketing/rein-anime-host.jpg",
-    alt: "Anime gamer launching Rein host app with QR code on laptop",
+    image: "./marketing/rein/host.webp",
+    alt: "Rein Settings on a laptop with the Connect Mobile panel and a sample QR code.",
     summary:
       "Step 1: Open Rein on your Windows or Linux PC. Your desktop generates a private QR code and link.",
     rows: [
@@ -308,8 +309,8 @@ const HERO_PREVIEWS = [
   {
     id: "pair",
     tab: "2. PAIR",
-    image: "./marketing/rein-anime-pair.jpg",
-    alt: "Anime gamer scanning the laptop QR code with a smartphone browser",
+    image: "./marketing/rein/pair.webp",
+    alt: "Rein's pairing screen on the laptop beside the connected Trackpad and screen mirror on the phone.",
     summary:
       "Step 2: Scan the QR code with your phone camera to control your PC or play games in the browser.",
     rows: [
@@ -876,9 +877,9 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="rein-divider rein-surface-alt overflow-hidden border-2">
-              {DEMO_VIDEO_SRC ? (
-                DEMO_IS_EMBED ? (
+            {DEMO_VIDEO_SRC ? (
+              DEMO_IS_EMBED ? (
+                <div className="rein-divider rein-surface-alt overflow-hidden border-2">
                   <iframe
                     src={DEMO_VIDEO_SRC}
                     title="Rein demo video"
@@ -886,16 +887,12 @@ export default function LandingPage() {
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
-                ) : (
-                  <video
-                    src={DEMO_VIDEO_SRC}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="aspect-video w-full bg-black"
-                  />
-                )
+                </div>
               ) : (
+                <DemoVideoPlayer src={DEMO_VIDEO_SRC} poster="./marketing/rein/overview.webp" />
+              )
+            ) : (
+              <div className="rein-divider rein-surface-alt overflow-hidden border-2">
                 <div className="rein-text flex aspect-video w-full flex-col items-center justify-center p-6 text-center">
                   <div className="chamfer-btn rein-pink-bg mb-3 flex h-14 w-14 items-center justify-center">
                     <Play className="ml-0.5 h-6 w-6" />
@@ -906,8 +903,8 @@ export default function LandingPage() {
                     available here shortly.
                   </p>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -1054,31 +1051,54 @@ export default function LandingPage() {
                   Click any mode to inspect
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {INPUT_MODES.map((mode) => {
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {INPUT_MODES.map((mode, idx) => {
                   const isModeActive = activeFeature === mode.featureIndex;
                   return (
                     <button
                       key={mode.title}
                       type="button"
                       onClick={() => setActiveFeature(mode.featureIndex)}
-                      className={`rein-surface-alt group flex cursor-pointer flex-col overflow-hidden border text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg ${
-                        isModeActive ? "border-2" : "rein-divider"
+                      className={`chamfer-box group cursor-pointer p-0.5 text-left transition hover:-translate-y-1 ${
+                        isModeActive ? "rein-frame-accent" : "rein-frame"
                       }`}
-                      style={isModeActive ? { borderColor: "var(--rein-accent)" } : undefined}
                     >
-                      <div className="rein-divider flex aspect-4/3 w-full items-center justify-center border-b bg-white p-3">
-                        <img
-                          src={mode.image}
-                          alt={mode.title}
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-4">
-                        <p className="rein-text text-sm font-bold">{mode.title}</p>
-                        <p className="rein-muted mt-1 text-xs leading-relaxed">
-                          {mode.caption}
-                        </p>
+                      <div className="chamfer-box-inner rein-surface-alt flex h-full flex-col justify-between p-4">
+                        <div>
+                          <div className="mb-3 flex items-center justify-between font-mono text-xs font-bold">
+                            <span
+                              className={`px-2 py-0.5 ${
+                                isModeActive
+                                  ? "rein-pink-bg"
+                                  : "rein-surface rein-muted rein-divider border"
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span className={isModeActive ? "rein-pink-text" : "rein-muted"}>
+                              {isModeActive ? "ACTIVE" : "PREVIEW →"}
+                            </span>
+                          </div>
+
+                          <div className="rein-surface rein-divider overflow-hidden border p-2.5">
+                            <div className="aspect-4/3 w-full overflow-hidden rounded-lg">
+                              <img
+                                src={mode.image}
+                                alt={mode.title}
+                                className="h-full w-full scale-105 object-cover transition-transform duration-300 group-hover:scale-110"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-3.5">
+                          <p className="font-display rein-text text-sm font-bold uppercase">
+                            {mode.title}
+                          </p>
+                          <p className="rein-muted mt-1 text-xs leading-relaxed">
+                            {mode.caption}
+                          </p>
+                        </div>
                       </div>
                     </button>
                   );
