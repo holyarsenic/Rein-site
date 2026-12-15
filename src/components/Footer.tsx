@@ -2,6 +2,7 @@ import { ExternalLink, Github, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { AOSSIE_URL, DISCORD_URL, REPO_URL } from "@/lib/releases";
 import SectionLink from "@/components/ui/SectionLink";
+import { BASE_PATH } from "@/lib/paths";
 
 export default function Footer() {
   return (
@@ -11,10 +12,10 @@ export default function Footer() {
           <div className="grid gap-10 md:grid-cols-4">
             <div className="md:col-span-2">
               <div className="flex items-center gap-3">
-                <img src="./app_icon/Icon.svg" alt="Rein" className="h-8 w-8" />
+                <img src={`${BASE_PATH}/app_icon/Icon.svg`} alt="Rein" className="h-8 w-8" />
                 <div className="rein-divider h-6 w-px border-l" />
                 <div className="rounded bg-white p-1">
-                  <img src="./aossie-logo.png" alt="AOSSIE" className="h-6 w-6 object-contain" />
+                  <img src={`${BASE_PATH}/aossie-logo.png`} alt="AOSSIE" className="h-6 w-6 object-contain" />
                 </div>
                 <div>
                   <span className="font-display rein-text text-base font-bold tracking-wide uppercase">

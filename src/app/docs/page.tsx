@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import CopyCodeBlock from "@/components/ui/CopyCodeBlock";
+import { BASE_PATH } from "@/lib/paths";
 import { DISCORD_URL, RELEASES_PAGE_URL, REPO_URL } from "@/lib/releases";
 
 export const metadata: Metadata = {
@@ -167,7 +168,7 @@ export default function DocsPage() {
           </Link>
 
           <span className="rein-surface rein-divider rein-text inline-flex items-center gap-2 border px-3.5 py-1.5 font-mono text-xs font-bold">
-            <img src="./aossie-logo.png" alt="AOSSIE" className="h-4 w-4 object-contain" />
+            <img src={`${BASE_PATH}/aossie-logo.png`} alt="AOSSIE" className="h-4 w-4 object-contain" />
             <span>OFFICIAL REIN DOCS • UNDER AOSSIE</span>
           </span>
         </div>

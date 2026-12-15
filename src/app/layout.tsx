@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { BASE_PATH } from "@/lib/paths";
 import "./globals.css";
 
 const displayFont = Space_Grotesk({
@@ -14,8 +15,16 @@ const bodyFont = Plus_Jakarta_Sans({
   variable: "--font-body",
 });
 
+const siteUrl = new URL("https://holyarsenic.github.io/Rein-site/");
+const socialCard = {
+  url: "./marketing/rein/social-card.png",
+  width: 1200,
+  height: 630,
+  alt: "Rein by AOSSIE. Your PC, from any browser. Pixel-art laptop and phone mirror the same screen.",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://holyarsenic.github.io/Rein-site/"),
+  metadataBase: siteUrl,
   title: "Rein - Wireless PC Gamepad, Trackpad & 120 FPS Screen Mirror | AOSSIE",
   description:
     "Turn your phone, tablet, or laptop into a wireless PC gamepad, multi-touch trackpad, keyboard, and 120 FPS screen mirror over local Wi-Fi — right in Chrome or Safari with zero phone app. Open source under AOSSIE.",
@@ -45,22 +54,18 @@ export const metadata: Metadata = {
       "Control your Windows or Linux PC and play controller games from any mobile or desktop browser over local Wi-Fi. No phone app required.",
     type: "website",
     siteName: "Rein by AOSSIE",
-    images: [
-      {
-        url: "./marketing/rein/overview.webp",
-        alt: "Rein showing the same Windows desktop on a laptop and phone.",
-      },
-    ],
+    url: siteUrl,
+    images: [socialCard],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rein - Wireless PC Gamepad, Trackpad & Screen Mirror",
     description:
       "Turn your phone or tablet into a wireless Xbox gamepad, trackpad, keyboard, and 120 FPS screen mirror in any browser.",
-    images: ["./marketing/rein/overview.webp"],
+    images: [socialCard],
   },
   icons: {
-    icon: "./app_icon/Icon.svg",
+    icon: `${BASE_PATH}/app_icon/Icon.svg`,
   },
 };
 

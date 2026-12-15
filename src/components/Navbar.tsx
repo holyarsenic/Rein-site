@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SectionLink from "@/components/ui/SectionLink";
+import { BASE_PATH } from "@/lib/paths";
 import { REPO_URL } from "@/lib/releases";
 
 interface NavbarProps {
@@ -34,7 +35,7 @@ const NAV_ITEMS = [
 ];
 
 // Plain <a> tags don't get Next.js's base path added, so include it for the fallback link
-const DEFAULT_DOWNLOAD_HREF = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/#downloads`;
+const DEFAULT_DOWNLOAD_HREF = `${BASE_PATH}/#downloads`;
 
 export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: NavbarProps) {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -82,7 +83,7 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
             {/* Brand */}
             <Link href="/" className="flex shrink-0 items-center gap-2">
               <motion.img
-                src="./app_icon/Icon.svg"
+                src={`${BASE_PATH}/app_icon/Icon.svg`}
                 alt="Rein"
                 animate={{ rotate: scrolled ? -8 : 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}

@@ -37,6 +37,7 @@ import DemoVideoPlayer from "@/components/ui/DemoVideoPlayer";
 import FlipWords from "@/components/ui/FlipWords";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import TiltFrame from "@/components/ui/TiltFrame";
+import { BASE_PATH } from "@/lib/paths";
 import {
   AOSSIE_URL,
   detectHostOS,
@@ -131,7 +132,6 @@ function StoreCard({
  * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
  * Leave empty to show the "coming soon" placeholder.
  */
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DEMO_VIDEO_SRC = `${BASE_PATH}/demo.mp4`;
 const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
 
@@ -145,8 +145,8 @@ const SHOWCASE_FEATURES = [
     description:
       "Play PC games from your couch with dual analog sticks, D-pad, LB/RB, LT/RT triggers, and a drag-and-resize layout saved in your browser.",
     highlights: ["Dual Analog + Triggers", "Custom Button Layout", "ViGEmBus & uinput"],
-    image: "./marketing/3.png",
-    diagram: "./readme/gamepad.png",
+    image: `${BASE_PATH}/marketing/3.webp`,
+    diagram: `${BASE_PATH}/readme/gamepad.png`,
     alt: "Rein virtual Xbox-style gamepad running a PC game on mobile",
   },
   {
@@ -158,8 +158,8 @@ const SHOWCASE_FEATURES = [
     description:
       "Use 1/2/3-finger taps for left, right, or middle click, two-finger scroll, pinch-to-zoom, or tap directly on the mirrored screen.",
     highlights: ["1/2/3-Finger Taps", "Pinch & Scroll Mode", "Direct Touch Mapping"],
-    image: "./marketing/2.png",
-    diagram: "./readme/trackpad.png",
+    image: `${BASE_PATH}/marketing/2.webp`,
+    diagram: `${BASE_PATH}/readme/trackpad.png`,
     alt: "Rein touchpad and direct touch screen mirroring on mobile",
   },
   {
@@ -171,8 +171,8 @@ const SHOWCASE_FEATURES = [
     description:
       "Type with your phone's own keyboard (glide typing and IME work too) or a physical keyboard, use F1–F12 and sticky Ctrl/Alt/Shift keys, sync clipboard text, and upload/download files.",
     highlights: ["F1–F12 & Sticky Keys", "Host/Client Clipboard", "512 MB File Sharing"],
-    image: "./marketing/1.png",
-    diagram: "./readme/keyboard-mouse.png",
+    image: `${BASE_PATH}/marketing/1.webp`,
+    diagram: `${BASE_PATH}/readme/keyboard-mouse.png`,
     alt: "Rein mobile keyboard typing onto a desktop monitor",
   },
   {
@@ -184,8 +184,8 @@ const SHOWCASE_FEATURES = [
     description:
       "Stream desktop video (24–120 FPS) and Opus audio over local Wi-Fi. Scan the QR code in Chrome or Safari with token-protected access and 8 themes.",
     highlights: ["Up to 120 FPS + Audio", "QR Token Security", "Zero Phone App"],
-    image: "./readme/banner.png",
-    diagram: "./marketing/4.png",
+    image: `${BASE_PATH}/readme/banner.webp`,
+    diagram: `${BASE_PATH}/marketing/4.webp`,
     alt: "Rein desktop host and mobile browser client connected over local Wi-Fi",
   },
 ];
@@ -194,25 +194,25 @@ const INPUT_MODES = [
   {
     title: "Trackpad",
     caption: "Pointer movement, scroll & multi-finger clicks",
-    image: "./readme/trackpad.png",
+    image: `${BASE_PATH}/readme/trackpad.png`,
     featureIndex: 1,
   },
   {
     title: "Keyboard & Mouse",
     caption: "On-screen key dock or physical input",
-    image: "./readme/keyboard-mouse.png",
+    image: `${BASE_PATH}/readme/keyboard-mouse.png`,
     featureIndex: 2,
   },
   {
     title: "Direct Touch",
     caption: "Tap and drag directly on the screen",
-    image: "./readme/touchscreen.png",
+    image: `${BASE_PATH}/readme/touchscreen.png`,
     featureIndex: 1,
   },
   {
     title: "Virtual Gamepad",
     caption: "Dual analog sticks, D-pad & triggers",
-    image: "./readme/gamepad.png",
+    image: `${BASE_PATH}/readme/gamepad.png`,
     featureIndex: 0,
   },
 ];
@@ -415,7 +415,7 @@ export default function LandingPage() {
                 <div className="rein-divider mb-5 flex flex-wrap items-center justify-between gap-2 border-b-2 pb-4">
                   <div className="flex items-center gap-2.5">
                     <span className="rein-surface-alt rein-divider inline-flex h-9 w-9 items-center justify-center border p-1.5">
-                      <img src="./app_icon/Icon.svg" alt="" className="h-5 w-5" />
+                      <img src={`${BASE_PATH}/app_icon/Icon.svg`} alt="" className="h-5 w-5" />
                     </span>
                     <span className="rein-accent-text font-mono text-xs font-bold tracking-wider">
                       WIRELESS PC HOST
@@ -448,7 +448,7 @@ export default function LandingPage() {
                     />
                     <span className="relative z-10 inline-flex h-5 w-5 items-center justify-center rounded-sm bg-white p-0.5 shadow-xs">
                       <img
-                        src="./aossie-logo.png"
+                        src={`${BASE_PATH}/aossie-logo.png`}
                         alt="AOSSIE"
                         className="h-4 w-4 object-contain"
                       />
@@ -1002,6 +1002,7 @@ export default function LandingPage() {
                           <img
                             src={currentShowcase.image}
                             alt={currentShowcase.alt}
+                            loading="lazy"
                             className="h-full w-full object-cover"
                           />
                           <span className="rein-pink-bg absolute top-3 left-3 px-2.5 py-1 font-mono text-xs font-bold uppercase shadow">
@@ -1014,6 +1015,7 @@ export default function LandingPage() {
                               <img
                                 src={currentShowcase.diagram}
                                 alt=""
+                                loading="lazy"
                                 className="rein-divider hidden h-11 w-14 shrink-0 border object-cover sm:block"
                               />
                               <div className="min-w-0">
@@ -1089,6 +1091,7 @@ export default function LandingPage() {
                               <img
                                 src={mode.image}
                                 alt={mode.title}
+                                loading="lazy"
                                 className="h-full w-full scale-105 object-cover transition-transform duration-300 group-hover:scale-110"
                               />
                             </div>
@@ -1416,7 +1419,7 @@ export default function LandingPage() {
             <div className="p-8 sm:p-10 lg:col-span-7">
               <div className="rein-surface-alt rein-divider rein-text mb-4 inline-flex items-center gap-2.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold">
                 <img
-                  src="./aossie-logo.png"
+                  src={`${BASE_PATH}/aossie-logo.png`}
                   alt="AOSSIE Logo"
                   className="h-5 w-5 object-contain"
                 />
