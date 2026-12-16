@@ -140,7 +140,7 @@ const SHOWCASE_FEATURES = [
       "Play PC games from your couch with dual analog sticks, D-pad, LB/RB, LT/RT triggers, and a drag-and-resize layout saved in your browser.",
     highlights: ["Dual Analog + Triggers", "Custom Button Layout", "ViGEmBus & uinput"],
     image: `${BASE_PATH}/marketing/3.webp`,
-    diagram: `${BASE_PATH}/readme/gamepad.png`,
+    diagram: `${BASE_PATH}/readme/gamepad.webp`,
     alt: "Rein virtual Xbox-style gamepad running a PC game on mobile",
   },
   {
@@ -153,7 +153,7 @@ const SHOWCASE_FEATURES = [
       "Use 1/2/3-finger taps for left, right, or middle click, two-finger scroll, pinch-to-zoom, or tap directly on the mirrored screen.",
     highlights: ["1/2/3-Finger Taps", "Pinch & Scroll Mode", "Direct Touch Mapping"],
     image: `${BASE_PATH}/marketing/2.webp`,
-    diagram: `${BASE_PATH}/readme/trackpad.png`,
+    diagram: `${BASE_PATH}/readme/trackpad.webp`,
     alt: "Rein touchpad and direct touch screen mirroring on mobile",
   },
   {
@@ -166,7 +166,7 @@ const SHOWCASE_FEATURES = [
       "Type with your phone's own keyboard (glide typing and IME work too) or a physical keyboard, use F1–F12 and sticky Ctrl/Alt/Shift keys, sync clipboard text, and upload/download files.",
     highlights: ["F1–F12 & Sticky Keys", "Host/Client Clipboard", "512 MB File Sharing"],
     image: `${BASE_PATH}/marketing/1.webp`,
-    diagram: `${BASE_PATH}/readme/keyboard-mouse.png`,
+    diagram: `${BASE_PATH}/readme/keyboard-mouse.webp`,
     alt: "Rein mobile keyboard typing onto a desktop monitor",
   },
   {
@@ -188,25 +188,25 @@ const INPUT_MODES = [
   {
     title: "Trackpad",
     caption: "Pointer movement, scroll & multi-finger clicks",
-    image: `${BASE_PATH}/readme/trackpad.png`,
+    image: `${BASE_PATH}/readme/trackpad.webp`,
     featureIndex: 1,
   },
   {
     title: "Keyboard & Mouse",
     caption: "On-screen key dock or physical input",
-    image: `${BASE_PATH}/readme/keyboard-mouse.png`,
+    image: `${BASE_PATH}/readme/keyboard-mouse.webp`,
     featureIndex: 2,
   },
   {
     title: "Direct Touch",
     caption: "Tap and drag directly on the screen",
-    image: `${BASE_PATH}/readme/touchscreen.png`,
+    image: `${BASE_PATH}/readme/touchscreen.webp`,
     featureIndex: 1,
   },
   {
     title: "Virtual Gamepad",
     caption: "Dual analog sticks, D-pad & triggers",
-    image: `${BASE_PATH}/readme/gamepad.png`,
+    image: `${BASE_PATH}/readme/gamepad.webp`,
     featureIndex: 0,
   },
 ];
