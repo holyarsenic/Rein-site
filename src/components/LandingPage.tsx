@@ -126,12 +126,6 @@ function StoreCard({
   );
 }
 
-/**
- * Demo video for the "See Rein in Action" section.
- * - A file in public/: "./demo.mp4"
- * - Or a YouTube embed URL: "https://www.youtube.com/embed/<VIDEO_ID>"
- * Leave empty to show the "coming soon" placeholder.
- */
 const DEMO_VIDEO_SRC = `${BASE_PATH}/demo.mp4`;
 const DEMO_IS_EMBED = DEMO_VIDEO_SRC.startsWith("http");
 
@@ -351,6 +345,18 @@ export default function LandingPage() {
       setLoading(false);
     });
     return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const urls = [
+      ...HERO_PREVIEWS.map((item) => item.image),
+      ...SHOWCASE_FEATURES.map((item) => item.image),
+      ...SHOWCASE_FEATURES.map((item) => item.diagram),
+    ];
+    urls.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
   }, []);
 
   const primaryAsset =
@@ -1003,7 +1009,7 @@ export default function LandingPage() {
                           <img
                             src={currentShowcase.image}
                             alt={currentShowcase.alt}
-                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                           <span className="rein-pink-bg absolute top-3 left-3 px-2.5 py-1 font-mono text-xs font-bold uppercase shadow">
@@ -1016,7 +1022,7 @@ export default function LandingPage() {
                               <img
                                 src={currentShowcase.diagram}
                                 alt=""
-                                loading="lazy"
+                                decoding="async"
                                 className="rein-divider hidden h-11 w-14 shrink-0 border object-cover sm:block"
                               />
                               <div className="min-w-0">

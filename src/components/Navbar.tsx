@@ -171,14 +171,15 @@ export default function Navbar({ stars, downloadHref = DEFAULT_DOWNLOAD_HREF }: 
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="rein-surface-alt rein-divider rein-text inline-flex h-8 w-8 items-center justify-center border lg:hidden"
+                className="chamfer-btn rein-frame inline-block p-0.5 transition-colors lg:hidden"
               >
-                {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                <span className="chamfer-btn-inner rein-surface-alt rein-text inline-flex items-center justify-center px-2.5 py-1.5">
+                  {menuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+                </span>
               </button>
             </div>
           </div>
 
-          {/* Live Scroll Progress Underline */}
           <motion.span
             aria-hidden="true"
             style={{ scaleX }}
